@@ -54,9 +54,9 @@
     {
       "name": "@arca/ui-chat",
       "repository": "https://github.com/20261127-hack-CH-ZH-ZRH-HackApertus/arca-web-ui-chat.git",
-      "commit": "85f5ff995a402457138863ef8e423cdfd2ae40cf",
-      "archive": "arca-web-ui-chat-85f5ff9.tgz",
-      "sha256": "0b2b7ded541ceac90c810561081e58a10d982c838f62147d2c2253e0e9b0e9df",
+      "commit": "dabecbe236bb0514b5909ff7c2c0d009f1e98e22",
+      "archive": "arca-web-ui-chat-dabecbe.tgz",
+      "sha256": "2bfb9c5a3902aa72476a8828fc0f703c5f37613854f285f717f41c27c7a34c2d",
       "files": [
         "package.json",
         "public/arca-capture-worklet.js",
@@ -66,6 +66,7 @@
         "src/features/chat/chat.module.css",
         "src/features/chat/copy.ts",
         "src/features/chat/protocol.ts",
+        "src/features/chat/rtc.ts",
         "src/features/chat/useChat.ts",
         "src/index.ts"
       ]

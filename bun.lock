@@ -6,7 +6,7 @@
       "name": "arca-web",
       "dependencies": {
         "@arca/photo-labels": "file:./vendor/arca-web-ui-3d-c228c9d.tgz",
-        "@arca/ui-chat": "file:./vendor/arca-web-ui-chat-85f5ff9.tgz",
+        "@arca/ui-chat": "file:./vendor/arca-web-ui-chat-dabecbe.tgz",
         "@arca/workflow-canvas": "file:./vendor/arca-web-ui-canvas-97a6d39.tgz",
         "arca-web-ui-components": "file:./vendor/arca-web-ui-components-3982cf6.tgz",
         "next": "16.4.6",
@@ -33,7 +33,7 @@
 
     "@arca/photo-labels": ["@arca/photo-labels@./vendor/arca-web-ui-3d-c228c9d.tgz", { "dependencies": { "@types/three": "0.187.0", "next": "16.4.6", "react": "19.3.0", "react-dom": "19.3.0", "three": "0.187.0" } }, "sha512-c9BthZJ6z33lAiL16H2c0F7g0UPSmpKUxv8hXNYWObcE10I3agnv7lRZAL6+D9YdCncPUw6z+PaQk0iW9oF5VQ=="],
 
-    "@arca/ui-chat": ["@arca/ui-chat@./vendor/arca-web-ui-chat-85f5ff9.tgz", { "dependencies": { "next": "16.4.6", "react": "19.3.0", "react-dom": "19.3.0" } }, "sha512-bM6FAwpXv0du3iZ7DcBZvJkUU+yYTtDxJUq6NMRgdpY4procHq+HhRnSDJmuPkbHZGmKBcMFv4tJhBNGpSWoVw=="],
+    "@arca/ui-chat": ["@arca/ui-chat@./vendor/arca-web-ui-chat-dabecbe.tgz", { "dependencies": { "next": "16.4.6", "react": "19.3.0", "react-dom": "19.3.0" } }, "sha512-o8qY5qtEnxznAD2OWmhHyBtRyA8NoDXsJnVHh7WOVAnn1Cs0tGGKodRP/pPpvsL0NFDKCQDfvDkiTUakrLzFkA=="],
 
     "@arca/workflow-canvas": ["@arca/workflow-canvas@./vendor/arca-web-ui-canvas-97a6d39.tgz", { "dependencies": { "next": "16.4.6", "react": "19.3.0", "react-dom": "19.3.0" } }, "sha512-BWKA05xv38qGOhx0+7qOQiTQUFXTxdN4XJlIeLhtz6p/cbHqP4nEYC/cyQ1xLQ9Hn/8sNx++cE0rwFoXsWymoA=="],
 
