@@ -39,6 +39,13 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return ["en", "es"].map((language) => ({
+      source: `/demo/${language}`,
+      destination: `/demo?lang=${language}&audio=${language}`,
+      permanent: false,
+    }));
+  },
   async headers() {
     return [
       { source: "/:path*", headers: secureHeaders },
