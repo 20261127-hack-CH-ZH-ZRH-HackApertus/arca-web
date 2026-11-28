@@ -140,6 +140,8 @@ button:disabled {
   place-items: center;
   position: relative;
   height: 44px;
+  min-width: 44px;
+  flex-shrink: 0;
   border-radius: 50%;
 }
 .icon-control {
@@ -153,10 +155,10 @@ button:disabled {
 }
 .language-control select {
   position: absolute;
-  inset: 0;
+  inset: -1px;
   opacity: 0;
-  height: 100%;
-  width: 100%;
+  height: calc(100% + 2px);
+  width: calc(100% + 2px);
 }
 .language-control:focus-within {
   outline: 2px solid var(--accent);
@@ -424,6 +426,13 @@ button:disabled {
 .workspace-content {
   min-width: 0;
 }
+.workspace-title {
+  margin: 0 0 clamp(1rem, 2.5vw, 2rem);
+  font-size: clamp(1.65rem, 4vw, 3.15rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.047em;
+}
 .workspace-topline {
   display: flex;
   align-items: center;
@@ -558,6 +567,21 @@ button:disabled {
   }
   .landing-footer {
     flex-wrap: wrap;
+  }
+}
+@media (max-width: 360px) {
+  .masthead {
+    margin-inline: 0.65rem;
+    gap: 0.25rem;
+  }
+  .brand {
+    gap: 0.12rem;
+  }
+  .deck-link {
+    padding-inline: 0.15rem;
+  }
+  .language-control {
+    width: 44px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
