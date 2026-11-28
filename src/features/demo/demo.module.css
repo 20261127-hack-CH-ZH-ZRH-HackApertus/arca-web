@@ -1,0 +1,84 @@
+.main {
+  width: min(64rem, 100%);
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 5rem) clamp(1.15rem, 4.5vw, 4.5rem);
+}
+.main h1 {
+  margin: 0;
+  font-size: clamp(2.55rem, 6vw, 5.3rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+.intro {
+  color: var(--muted);
+  margin: 1.25rem 0 2rem;
+  font-size: clamp(1rem, 2vw, 1.28rem);
+}
+.main figure,
+.pending {
+  margin: 0;
+  border: 1px solid var(--edge);
+  background: var(--surface);
+  border-radius: 1.1rem;
+  overflow: hidden;
+}
+.main video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #101616;
+  display: block;
+}
+.main figcaption,
+.error {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+.pending {
+  min-height: clamp(12rem, 35vw, 22rem);
+  padding: 2rem;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+}
+.pending svg,
+.main figcaption a,
+.nav span {
+  color: var(--accent);
+}
+.pending p {
+  margin: 0.9rem 0 0;
+}
+.nav {
+  margin-top: 1.2rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.nav a,
+.error button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 0.7rem;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: none;
+}
+.nav a:first-child {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.nav a:first-child span {
+  color: inherit;
+}
