@@ -72,7 +72,11 @@ export function Landing() {
           )}
           <p className="edition">
             {t.edition} <span aria-hidden="true">·</span>{" "}
-            <a href={`/demo?lang=${locale}`}>{t.film} ↗</a>
+            <a href={`/demo?lang=${locale}`}>{t.film} ↗</a>{" "}
+            <span aria-hidden="true">·</span>{" "}
+            <a href="https://github.com/20261127-hack-CH-ZH-ZRH-HackApertus/arca-galaxus-entry">
+              {t.source} ↗
+            </a>
           </p>
         </div>
         <section className="specimen" aria-label={t.gallery}>
