@@ -11,6 +11,7 @@ const pending: ReviewItem = {
   status: "pending",
   labels: null,
   prediction_labels: null,
+  prediction_evidence: null,
   model_status: "unavailable",
 };
 const approved: ReviewItem = {

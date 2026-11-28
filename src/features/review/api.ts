@@ -1,5 +1,10 @@
 import { type Dimension, dimensions } from "@arca/photo-labels";
 
+import {
+  type PredictionReceipt,
+  parsePredictionReceipt,
+} from "./predictionReceipt";
+
 export type Labels = Partial<Record<Dimension, string>>;
 export type Taxonomy = Record<Dimension, string[]>;
 export type ReviewStatus = "pending" | "approved" | "rejected";
@@ -11,6 +16,7 @@ export type ReviewItem = {
   revision: number;
   labels: Labels | null;
   prediction_labels: Labels | null;
+  prediction_evidence: PredictionReceipt | null;
   model_status: string;
   created_at: number;
 };
@@ -81,6 +87,7 @@ function parseItem(value: unknown): ReviewItem {
     created_at: value.created_at,
     labels: parseLabels(value.labels),
     prediction_labels: parseLabels(value.prediction_labels),
+    prediction_evidence: parsePredictionReceipt(value.prediction_evidence),
   };
 }
 

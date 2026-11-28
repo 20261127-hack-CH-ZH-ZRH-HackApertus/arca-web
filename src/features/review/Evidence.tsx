@@ -17,6 +17,7 @@ import {
   type Taxonomy,
 } from "./api";
 import { copy, errorMessage, type Message } from "./copy";
+import { ReceiptDetails } from "./ReceiptDetails";
 import styles from "./Review.module.css";
 export function Evidence({
   locale,
@@ -102,6 +103,7 @@ export function Evidence({
           </a>
         )}
       </div>
+      <ReceiptDetails receipt={item.prediction_evidence} locale={locale} />
       {item.status === "pending" ? (
         <form
           className={styles.form}
