@@ -11,7 +11,7 @@ export default function SubmissionReceipt({
   locale: Locale;
 }) {
   const t = copy[locale];
-  const { refit } = receipt;
+  const { refit, finalResult } = receipt;
   const score = new Intl.NumberFormat(locale, {
     minimumFractionDigits: 5,
     maximumFractionDigits: 8,
@@ -29,11 +29,84 @@ export default function SubmissionReceipt({
             { label: t.entryId, value: String(receipt.id) },
             { label: t.devImagesScored, value: receipt.publicImages },
             ...(refit ? [] : [{ label: t.fitImages, value: receipt.fit }]),
-            ...(receipt.privateWithheld
+            ...(receipt.privateWithheld && !finalResult
               ? [{ label: t.privateScore, value: t.withheld }]
               : []),
           ]}
         />
+        {finalResult && (
+          <section
+            className={styles.stack}
+            data-testid="submission-final-result"
+          >
+            <h3>{t.finalStanding}</h3>
+            <Metrics
+              locale={locale}
+              items={[
+                {
+                  label: t.privateScore,
+                  value: score.format(finalResult.score),
+                  testId: "submission-private-score",
+                },
+                {
+                  label: t.privateStanding,
+                  value: `${finalResult.rank.toLocaleString(locale)}/${finalResult.rankedTeams.toLocaleString(locale)}`,
+                  testId: "submission-final-standing",
+                },
+                {
+                  label: t.privateImagesScored,
+                  value: finalResult.privateImages,
+                  testId: "submission-private-images",
+                },
+              ]}
+            />
+            <dl className={styles.details}>
+              <div>
+                <dt>{t.observedAt}</dt>
+                <dd>
+                  <time
+                    data-testid="submission-final-observed-at"
+                    dateTime={new Date(
+                      finalResult.observedAt * 1000,
+                    ).toISOString()}
+                  >
+                    {new Intl.DateTimeFormat(locale, {
+                      timeZone: "UTC",
+                      timeZoneName: "short",
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      second: "2-digit",
+                    }).format(finalResult.observedAt * 1000)}
+                  </time>
+                </dd>
+              </div>
+            </dl>
+            <details>
+              <summary>{t.finalReceiptDigest}</summary>
+              <dl className={styles.details}>
+                <div>
+                  <dt>{t.finalSourceRevision}</dt>
+                  <dd data-testid="submission-final-source-revision">
+                    <a
+                      href={`https://github.com/20261127-hack-CH-ZH-ZRH-HackApertus/project-knowledge-graph/commit/${finalResult.sourceRevision}`}
+                    >
+                      {finalResult.sourceRevision}
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>{t.finalReceiptDigest}</dt>
+                  <dd data-testid="submission-final-receipt-digest">
+                    {finalResult.receiptHash}
+                  </dd>
+                </div>
+              </dl>
+            </details>
+          </section>
+        )}
         {refit && (
           <section
             className={styles.stack}

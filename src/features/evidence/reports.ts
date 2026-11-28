@@ -450,6 +450,38 @@ function lockedRefit(
   };
 }
 
+function privateFinal(input: unknown, privateScore: unknown) {
+  const result = object(input);
+  const value = score(privateScore);
+  const sourceRevision = hex(result.source_revision, 40);
+  const receiptHash = hex(result.receipt_sha256, 64);
+  const observedAt = count(result.observed_at);
+  const rank = count(result.rank);
+  const rankedTeams = count(result.ranked_teams);
+  const privateImages = count(result.private_images);
+  if (
+    value === undefined ||
+    !sourceRevision ||
+    !receiptHash ||
+    !observedAt ||
+    !Number.isFinite(new Date(observedAt * 1000).getTime()) ||
+    !rank ||
+    !rankedTeams ||
+    rank > rankedTeams ||
+    !privateImages
+  )
+    return undefined;
+  return {
+    score: value,
+    sourceRevision,
+    receiptHash,
+    observedAt,
+    rank,
+    rankedTeams,
+    privateImages,
+  };
+}
+
 function submissionReceipt(
   input: unknown,
   measuredArms: {
@@ -505,7 +537,10 @@ function submissionReceipt(
     modelSource,
     evidenceSource,
     refit: submittedRefit,
-    privateWithheld: item.private_score === null,
+    finalResult: privateFinal(item.final_result, item.private_score),
+    privateWithheld:
+      item.private_score === null &&
+      (item.final_result === undefined || item.final_result === null),
   };
 }
 

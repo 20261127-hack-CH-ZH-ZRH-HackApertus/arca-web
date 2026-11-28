@@ -409,3 +409,54 @@ test("the selected all-training receipt carries its own identity and its separat
   }
   equal(parse({ ...full, submission: receipt })?.submission?.refit, undefined);
 });
+
+test("a released private score and standing require a complete final receipt", () => {
+  const { selected, receipt } = selectionFixture();
+  const final = {
+    source_revision: "6".repeat(40),
+    receipt_sha256: "7".repeat(64),
+    observed_at: 1_700_000_000,
+    rank: 7,
+    ranked_teams: 7,
+    private_images: 51,
+  };
+  const privateResult = (privateScore: unknown, finalResult?: unknown) =>
+    parse({
+      ...selected,
+      submission: {
+        ...receipt,
+        private_score: privateScore,
+        final_result: finalResult,
+      },
+    })?.submission;
+  const released = privateResult(0, final);
+  deepEqual(released?.finalResult, {
+    score: 0,
+    sourceRevision: final.source_revision,
+    receiptHash: final.receipt_sha256,
+    observedAt: final.observed_at,
+    rank: final.rank,
+    rankedTeams: final.ranked_teams,
+    privateImages: final.private_images,
+  });
+  equal(released?.privateWithheld, false);
+  equal(released?.publicScore, receipt.public_score);
+  equal(privateResult(null)?.finalResult, undefined);
+  equal(privateResult(null)?.privateWithheld, true);
+  for (const invalid of [
+    privateResult(null, final),
+    privateResult(undefined),
+    privateResult(0.7),
+    privateResult(1.1, final),
+    privateResult(0.7, { ...final, rank: 8 }),
+    privateResult(0.7, { ...final, observed_at: 0 }),
+    privateResult(0.7, { ...final, observed_at: Number.MAX_SAFE_INTEGER }),
+    privateResult(0.7, { ...final, private_images: 0 }),
+    privateResult(0.7, { ...final, source_revision: "bad" }),
+    privateResult(0.7, { ...final, receipt_sha256: "" }),
+  ]) {
+    equal(invalid?.publicScore, receipt.public_score);
+    equal(invalid?.finalResult, undefined);
+    equal(invalid?.privateWithheld, false);
+  }
+});
