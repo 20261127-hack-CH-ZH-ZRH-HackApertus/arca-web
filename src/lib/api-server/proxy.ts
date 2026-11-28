@@ -24,6 +24,7 @@ const routes: Route[] = [
     public: true,
   },
   { pattern: /^\/api\/(evidence|taxonomy)$/, methods: { GET: "none" } },
+  { pattern: /^\/api\/training\/status$/, methods: { GET: "none" } },
   { pattern: /^\/api\/reviews$/, methods: { GET: "none", POST: "image" } },
   {
     pattern: new RegExp(`^/api/reviews/${reviewId}$`),

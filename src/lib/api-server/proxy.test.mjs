@@ -73,6 +73,30 @@ test("only the catalogue session cookie reaches the configured API", async () =>
   });
 });
 
+test("training status is a private, read-only endpoint", async () => {
+  const path = "/api/training/status";
+  const receipt = { training: { status: "running", epoch: 2 } };
+  const response = await proxyRequest(
+    request(path),
+    config,
+    async (input, init) => {
+      const upstreamRequest = new Request(input, init);
+      assert.equal(upstreamRequest.url, new URL(path, upstream).href);
+      assert.equal(upstreamRequest.method, "GET");
+      assert.equal(
+        upstreamRequest.headers.get("cookie"),
+        `arca_session=${session}`,
+      );
+      return Response.json(receipt);
+    },
+  );
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), receipt);
+  await expectLocalRejection(new Request(new URL(path, publicOrigin)), 401);
+  await expectLocalRejection(request(path, mutation("POST")), 405);
+  await expectLocalRejection(request("/api/training"), 404);
+});
+
 test("a fresh demo gets a new session without sending unrelated browser cookies", async () => {
   for (const headers of [{}, { cookie: "language=fr" }]) {
     const req = new Request(
