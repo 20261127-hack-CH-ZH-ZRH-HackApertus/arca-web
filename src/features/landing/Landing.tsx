@@ -10,6 +10,7 @@ import {
   PreferenceControls,
   usePreferences,
 } from "@/features/preferences/Preferences";
+import { enterDemoSession } from "@/lib/demo-session";
 
 export function Landing() {
   const { t, locale } = usePreferences();
@@ -19,14 +20,7 @@ export function Landing() {
     if (status === "loading") return;
     setStatus("loading");
     try {
-      const existing = await fetch("/api/session", { cache: "no-store" });
-      if (!existing.ok) {
-        const session = await fetch("/api/session/demo", {
-          method: "POST",
-          cache: "no-store",
-        });
-        if (!session.ok) throw new Error("Session unavailable");
-      }
+      await enterDemoSession();
       router.push("/workspace/dataset");
     } catch {
       setStatus("error");

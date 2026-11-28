@@ -9,6 +9,7 @@ import {
   PreferenceControls,
   usePreferences,
 } from "@/features/preferences/Preferences";
+import { enterDemoSession } from "@/lib/demo-session";
 import { type Section, sections } from "./sections";
 
 const Evidence = dynamic(() => import("@/features/evidence/Evidence"));
@@ -68,12 +69,16 @@ function useEvents(enabled: boolean, onExpired: () => void) {
             attempts = 0;
             if (previousConnection) setRevision((n) => n + 1);
             previousConnection = true;
+          } else if (data.type === "session.revoked") {
+            setConnected(false);
+            onExpired();
           } else if (
             [
               "review.created",
               "review.updated",
               "resync",
               "evidence.updated",
+              "training.updated",
             ].includes(data.type)
           ) {
             setRevision((n) => n + 1);
@@ -138,6 +143,15 @@ export function Workspace({ section }: { section: Section }) {
     checkSession(controller);
     return () => controller.abort();
   }, [checkSession]);
+  async function enter() {
+    setSession("loading");
+    try {
+      await enterDemoSession();
+      setSession("active");
+    } catch {
+      setSession("error");
+    }
+  }
   async function logout() {
     setSigningOut(true);
     try {
@@ -183,6 +197,11 @@ export function Workspace({ section }: { section: Section }) {
                 : t.signIn}
           </output>
           {session !== "loading" && <Link href="/">{t.home}</Link>}
+          {session === "expired" && (
+            <button type="button" onClick={enter}>
+              {t.demo}
+            </button>
+          )}
           {session === "error" && (
             <button
               type="button"
@@ -235,6 +254,9 @@ export function Workspace({ section }: { section: Section }) {
                 {connected ? t.live : t.reconnecting}
               </span>
             </div>
+            {(section === "review" || section === "chat") && (
+              <h1 className="workspace-title">{t[section]}</h1>
+            )}
             {section === "review" ? (
               <Review locale={locale} revision={revision} />
             ) : section === "chat" ? (
