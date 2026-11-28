@@ -1,6 +1,6 @@
 "use client";
 import type { Locale } from "@arca/photo-labels";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import {
   fetchQueue,
   fetchTaxonomy,
@@ -9,17 +9,19 @@ import {
 } from "./api";
 import { copy, errorMessage, type Message } from "./copy";
 import { Evidence } from "./Evidence";
+import { emptyQueue, updateQueue } from "./queueState";
 import styles from "./Review.module.css";
 import { ReviewForm } from "./ReviewForm";
 
 type Props = { locale: Locale; revision: number };
 export default function Review({ locale, revision }: Props) {
   const t = copy[locale];
-  const [items, setItems] = useState<ReviewItem[]>([]);
-  const [selectedId, setSelected] = useState<string | null>(null);
+  const [{ items, selectedId, notice }, dispatch] = useReducer(
+    updateQueue,
+    emptyQueue,
+  );
   const [error, setError] = useState<Message | null>(null);
   const [taxonomyError, setTaxonomyError] = useState<Message | null>(null);
-  const [notice, setNotice] = useState<Message | null>(null);
   const [taxonomy, setTaxonomy] = useState<Taxonomy | null>(null);
   const [loading, setLoading] = useState(true);
   const [reload, setReload] = useState(0);
@@ -51,13 +53,13 @@ export default function Review({ locale, revision }: Props) {
     fetchQueue(controller.signal)
       .then((next) => {
         if (controller.signal.aborted || requestEpoch !== epoch.current) return;
-        setItems(next);
+        dispatch({ type: "snapshot", items: next });
         setError(null);
       })
       .catch((cause) => {
         if (!controller.signal.aborted && requestEpoch === epoch.current) {
           const message = errorMessage(cause, "failed");
-          if (message === "unauthorized") setItems([]);
+          if (message === "unauthorized") dispatch({ type: "expired" });
           setError(message);
         }
       })
@@ -68,14 +70,9 @@ export default function Review({ locale, revision }: Props) {
     return () => controller.abort();
   }, [revision, reload]);
 
-  function changed(item: ReviewItem, message: Message) {
+  function changed(item: ReviewItem, type: "submitted" | "saved") {
     ++epoch.current;
-    setItems((existing) => [
-      item,
-      ...existing.filter((row) => row.id !== item.id),
-    ]);
-    setSelected(item.id);
-    setNotice(message);
+    dispatch({ type, item });
     refresh();
   }
 
@@ -125,7 +122,7 @@ export default function Review({ locale, revision }: Props) {
                       type="button"
                       aria-pressed={item.id === selected?.id}
                       title={t.open}
-                      onClick={() => setSelected(item.id)}
+                      onClick={() => dispatch({ type: "select", id: item.id })}
                     >
                       <span>{item.title || t.image}</span>
                       <span className={styles.badge} data-status={item.status}>
@@ -146,7 +143,7 @@ export default function Review({ locale, revision }: Props) {
             locale={locale}
             onChange={(item) => changed(item, "saved")}
             onConflict={() => {
-              setNotice("conflict");
+              dispatch({ type: "conflict" });
               refresh();
             }}
           />
