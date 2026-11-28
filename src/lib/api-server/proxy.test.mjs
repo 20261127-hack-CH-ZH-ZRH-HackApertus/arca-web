@@ -73,24 +73,61 @@ test("only the catalogue session cookie reaches the configured API", async () =>
   });
 });
 
-test("the demo session cookie is returned without unrelated upstream cookies", async () => {
-  const req = request("/api/session/demo", mutation("POST"));
-  const res = await proxyRequest(req, config, async (input, init) => {
-    assert.equal(new Request(input, init).headers.get("cookie"), null);
-    const headers = new Headers();
-    headers.append(
-      "set-cookie",
-      `arca_session=${session}; Path=/; HttpOnly; Secure; SameSite=Strict`,
+test("a fresh demo gets a new session without sending unrelated browser cookies", async () => {
+  for (const headers of [{}, { cookie: "language=fr" }]) {
+    const req = new Request(
+      new URL("/api/session/demo", publicOrigin),
+      mutation("POST", headers),
     );
-    headers.append("set-cookie", "preferences=test; Path=/");
-    return Response.json({ role: "demo" }, { headers });
+    const res = await proxyRequest(req, config, async (input, init) => {
+      assert.equal(new Request(input, init).headers.get("cookie"), null);
+      const headers = new Headers();
+      headers.append(
+        "set-cookie",
+        `arca_session=${session}; Path=/; HttpOnly; Secure; SameSite=Strict`,
+      );
+      headers.append("set-cookie", "preferences=test; Path=/");
+      return Response.json({ role: "demo" }, { status: 201, headers });
+    });
+    assert.equal(res.status, 201);
+    const cookies = res.headers.getSetCookie();
+    assert.equal(cookies.length, 1);
+    assert.ok(cookies[0].startsWith(`arca_session=${session};`));
+    assert.match(cookies[0], /httponly/i);
+    assert.doesNotMatch(cookies[0], /preferences/i);
+  }
+});
+
+test("a returning demo sends just its valid session for reuse", async () => {
+  const req = request(
+    "/api/session/demo",
+    mutation("POST", {
+      cookie: `language=fr; arca_session=${session}; theme=dark`,
+    }),
+  );
+  const res = await proxyRequest(req, config, async (input, init) => {
+    assert.equal(
+      new Request(input, init).headers.get("cookie"),
+      `arca_session=${session}`,
+    );
+    return currentSession();
   });
   assert.equal(res.status, 200);
-  const cookies = res.headers.getSetCookie();
-  assert.equal(cookies.length, 1);
-  assert.match(cookies[0], /^arca_session=/);
-  assert.match(cookies[0], /httponly/i);
-  assert.doesNotMatch(cookies[0], /preferences/i);
+  assert.equal((await res.json()).role, "demo");
+  assert.equal(res.headers.getSetCookie().length, 0);
+});
+
+test("a malformed or ambiguous demo cookie is rejected before creating a session", async () => {
+  for (const cookie of [
+    "arca_session=short",
+    `arca_session=${session}; arca_session=${session}`,
+    `arca_session=${session}, arca_session=${session}`,
+  ]) {
+    await expectLocalRejection(
+      request("/api/session/demo", mutation("POST", { cookie })),
+      401,
+    );
+  }
 });
 
 test("writes require the public origin and methods match the route", async () => {

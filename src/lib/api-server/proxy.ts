@@ -71,21 +71,22 @@ function outboundHeaders(
   needsSession: boolean,
 ): Headers | Response {
   const headers = new Headers();
-  if (needsSession) {
-    const cookieHeader = request.headers.get("cookie");
-    // Fetch may join duplicate Cookie header fields with commas. An RFC 6265
-    // cookie pair cannot contain a comma, so such a field is ambiguous.
-    if (!cookieHeader || cookieHeader.includes(","))
-      return problem(401, "unauthorized");
-    const candidates = cookieHeader
-      .split(";")
-      .map((value) => value.trim())
-      .filter((value) => /^arca_session(?:\s*=|$)/.test(value));
-    if (candidates.length !== 1 || !sessionPair.test(candidates[0])) {
-      return problem(401, "unauthorized");
-    }
-    headers.set("cookie", candidates[0]);
+  const cookieHeader = request.headers.get("cookie") ?? "";
+  // Fetch may join duplicate Cookie header fields with commas. An RFC 6265
+  // cookie pair cannot contain a comma, so such a field is ambiguous.
+  if (cookieHeader.includes(",")) return problem(401, "unauthorized");
+  const candidates = cookieHeader
+    .split(";")
+    .map((value) => value.trim())
+    .filter((value) => /^arca_session(?:\s*=|$)/.test(value));
+  const [cookie] = candidates;
+  if (
+    candidates.length > 1 ||
+    (cookie ? !sessionPair.test(cookie) : needsSession)
+  ) {
+    return problem(401, "unauthorized");
   }
+  if (cookie) headers.set("cookie", cookie);
 
   if (request.method !== "GET") {
     if (request.headers.get("origin") !== origin)
