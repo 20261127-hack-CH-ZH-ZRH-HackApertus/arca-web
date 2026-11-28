@@ -497,7 +497,7 @@
     break-inside: avoid;
     break-after: page;
   }
-  .deck .frame:last-of-type {
+  .deck[data-print-view] .frame[data-active]:last-of-type {
     break-after: auto;
   }
   .deck .printHeader {
