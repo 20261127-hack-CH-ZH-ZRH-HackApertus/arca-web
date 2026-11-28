@@ -5,11 +5,15 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node websocket-gateway.mjs",
     "lint": "biome check",
     "format": "biome format --write"
   },
   "dependencies": {
+    "@arca/photo-labels": "file:./vendor/arca-web-ui-3d-c228c9d.tgz",
+    "@arca/ui-chat": "file:./vendor/arca-web-ui-chat-85f5ff9.tgz",
+    "@arca/workflow-canvas": "file:./vendor/arca-web-ui-canvas-97a6d39.tgz",
+    "arca-web-ui-components": "file:./vendor/arca-web-ui-components-3982cf6.tgz",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"

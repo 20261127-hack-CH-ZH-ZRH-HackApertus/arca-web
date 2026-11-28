@@ -1,0 +1,74 @@
+{
+  "packages": [
+    {
+      "name": "arca-web-ui-components",
+      "repository": "https://github.com/20261127-hack-CH-ZH-ZRH-HackApertus/arca-web-ui-components.git",
+      "commit": "3982cf6abf3d3174df55f7db01cd3a7133ab8027",
+      "archive": "arca-web-ui-components-3982cf6.tgz",
+      "sha256": "76b02937945a056ad9f4e3756748ba9b4399a41da1eaa79b9e47e12b49275aab",
+      "files": [
+        "package.json",
+        "src/components/ui/buttons/Button/Button.module.css",
+        "src/components/ui/buttons/Button/Button.tsx",
+        "src/components/ui/cards/MetricCard/MetricCard.module.css",
+        "src/components/ui/cards/MetricCard/MetricCard.tsx",
+        "src/components/ui/feedback/StatusBadge/StatusBadge.module.css",
+        "src/components/ui/feedback/StatusBadge/StatusBadge.tsx",
+        "src/components/ui/overlays/HelpTip/HelpTip.module.css",
+        "src/components/ui/overlays/HelpTip/HelpTip.tsx",
+        "src/index.ts",
+        "src/styles/globals.css"
+      ]
+    },
+    {
+      "name": "@arca/workflow-canvas",
+      "repository": "https://github.com/20261127-hack-CH-ZH-ZRH-HackApertus/arca-web-ui-canvas.git",
+      "commit": "97a6d39a707753a14593721bea6bf2da3da2cc87",
+      "archive": "arca-web-ui-canvas-97a6d39.tgz",
+      "sha256": "ecdc59b3d5969c1c4ec63865ac430275a22f3d16b9977b9999871c249bcde28a",
+      "files": [
+        "package.json",
+        "src/components/ui/diagrams/WorkflowCanvas/WorkflowCanvas.module.css",
+        "src/components/ui/diagrams/WorkflowCanvas/WorkflowCanvas.tsx",
+        "src/components/ui/diagrams/WorkflowCanvas/copy.ts",
+        "src/components/ui/diagrams/WorkflowCanvas/flows.ts"
+      ]
+    },
+    {
+      "name": "@arca/photo-labels",
+      "repository": "https://github.com/20261127-hack-CH-ZH-ZRH-HackApertus/arca-web-ui-3d.git",
+      "commit": "c228c9d4848a4ec4759f5bc18c579b2b8166b9eb",
+      "archive": "arca-web-ui-3d-c228c9d.tgz",
+      "sha256": "993eaebcbd225ae26d4e45f80748d6c4eca3b4044baf5bbb620defdf5869a060",
+      "files": [
+        "package.json",
+        "src/components/ui/data-display/PhotoLabels/CameraView.tsx",
+        "src/components/ui/data-display/PhotoLabels/PhotoLabels.module.css",
+        "src/components/ui/data-display/PhotoLabels/PhotoLabels.tsx",
+        "src/components/ui/data-display/PhotoLabels/index.ts",
+        "src/components/ui/data-display/PhotoLabels/poses.ts",
+        "src/components/ui/data-display/PhotoLabels/scene.ts",
+        "src/components/ui/data-display/PhotoLabels/vocabulary.ts"
+      ]
+    },
+    {
+      "name": "@arca/ui-chat",
+      "repository": "https://github.com/20261127-hack-CH-ZH-ZRH-HackApertus/arca-web-ui-chat.git",
+      "commit": "85f5ff995a402457138863ef8e423cdfd2ae40cf",
+      "archive": "arca-web-ui-chat-85f5ff9.tgz",
+      "sha256": "0b2b7ded541ceac90c810561081e58a10d982c838f62147d2c2253e0e9b0e9df",
+      "files": [
+        "package.json",
+        "public/arca-capture-worklet.js",
+        "src/components/ui/cards/FactsCard/FactsCard.tsx",
+        "src/features/chat/ArcaChat.tsx",
+        "src/features/chat/audio.ts",
+        "src/features/chat/chat.module.css",
+        "src/features/chat/copy.ts",
+        "src/features/chat/protocol.ts",
+        "src/features/chat/useChat.ts",
+        "src/index.ts"
+      ]
+    }
+  ]
+}
