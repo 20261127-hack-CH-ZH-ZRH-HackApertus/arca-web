@@ -74,15 +74,15 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
         note: "Keeping the proposal and the correction makes disagreements inspectable.",
       },
       {
-        nav: "Local evidence",
-        title: "What do we lose with fewer training photos?",
-        body: "We fitted classifiers on a frozen DINOv2 image encoder. The full set scored higher than a 30% sample selected to preserve rare labels. Both faced the same 1,455 held-out products.",
+        nav: "Apertus results",
+        title: "Did mirrored photos help Apertus?",
+        body: "We fitted Apertus v1.5 8B on 384 original photos, then repeated training with 17 mirrored views added. Both runs scored the same 160 images from 152 held-out products.",
         panelTitle: "Mean macro F1 across six fields",
         rows: [
-          { label: "Full set · 9,487 images", value: "0.57243" },
-          { label: "Rare-class sample · 2,846 images", value: "0.55105" },
+          { label: "Original · 384 training views", value: "0.361791" },
+          { label: "Augmented · 401 training views", value: "0.360256" },
         ],
-        note: "Local DINOv2 experiment. Official Apertus performance requires a separate evaluation.",
+        note: "The score fell by 0.001535 on this holdout. The original images performed slightly better in this pilot.",
       },
       {
         nav: "Original vs. augmented",
@@ -109,7 +109,7 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
         rows: [
           {
             label: "Benchmark",
-            value: "Evaluate Apertus on held-out products",
+            value: "Repeat the test on a larger product holdout",
           },
           { label: "Review", value: "Log corrections by label and image type" },
           {
@@ -178,18 +178,21 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
         note: "Conservar la propuesta y la corrección permite estudiar las discrepancias.",
       },
       {
-        nav: "Prueba local",
-        title: "¿Qué perdemos si entrenamos con menos fotos?",
-        body: "Entrenamos clasificadores con un codificador visual DINOv2 congelado. El conjunto completo superó a una muestra del 30 % que conservaba las etiquetas raras. Ambos se evaluaron con los mismos 1455 productos reservados.",
-        panelTitle: "Media del macro-F1 de los seis campos",
+        nav: "Resultados de Apertus",
+        title: "¿Mejoró Apertus con fotos en espejo?",
+        body: "Ajustamos Apertus v1.5 8B con 384 fotos originales. Repetimos el entrenamiento añadiendo 17 vistas en espejo. Evaluamos ambas variantes con las mismas 160 imágenes de 152 productos reservados.",
+        panelTitle: "F1 macro media de los seis campos",
         rows: [
-          { label: "Conjunto completo · 9487 imágenes", value: "0.57243" },
           {
-            label: "Muestra con clases raras · 2846 imágenes",
-            value: "0.55105",
+            label: "Original · 384 vistas de entrenamiento",
+            value: "0.361791",
+          },
+          {
+            label: "Ampliado · 401 vistas de entrenamiento",
+            value: "0.360256",
           },
         ],
-        note: "Experimento local con DINOv2. El rendimiento oficial de Apertus requiere otra evaluación.",
+        note: "La puntuación bajó 0,001535 en este conjunto de evaluación. Las fotos originales dieron un resultado ligeramente mejor en el piloto.",
       },
       {
         nav: "Original y ampliado",
@@ -214,7 +217,10 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
         body: "Empezamos con un pequeño lote supervisado. Medimos qué etiquetas se corrigen y cuánto tarda la revisión antes de elegir qué automatizar.",
         panelTitle: "Hitos del piloto",
         rows: [
-          { label: "Evaluar", value: "Medir Apertus con productos reservados" },
+          {
+            label: "Evaluar",
+            value: "Ampliar el conjunto de productos de evaluación",
+          },
           {
             label: "Revisar",
             value: "Registrar correcciones por etiqueta y tipo de imagen",
@@ -279,18 +285,15 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
         note: "Vorschlag und Korrektur bleiben für die spätere Auswertung erhalten.",
       },
       {
-        nav: "Lokaler Versuch",
-        title: "Was kosten uns weniger Trainingsbilder?",
-        body: "Wir trainierten Klassifikatoren auf den Bildmerkmalen eines eingefrorenen DINOv2-Modells. Der volle Datensatz schlug eine 30-Prozent-Stichprobe mit seltenen Klassen. Für beide nutzten wir dieselben 1’455 zurückgehaltenen Produkte.",
+        nav: "Apertus-Ergebnisse",
+        title: "Helfen gespiegelte Fotos Apertus?",
+        body: "Wir trainierten Apertus v1.5 8B mit 384 Originalfotos. Im zweiten Durchlauf kamen 17 gespiegelte Ansichten hinzu. Beide Varianten bewerteten dieselben 160 Bilder von 152 zurückgehaltenen Produkten.",
         panelTitle: "Mittlerer Makro-F1 über sechs Felder",
         rows: [
-          { label: "Voller Datensatz · 9’487 Bilder", value: "0.57243" },
-          {
-            label: "Stichprobe mit seltenen Klassen · 2’846 Bilder",
-            value: "0.55105",
-          },
+          { label: "Original · 384 Trainingsansichten", value: "0.361791" },
+          { label: "Erweitert · 401 Trainingsansichten", value: "0.360256" },
         ],
-        note: "Lokaler DINOv2-Versuch. Das offizielle Apertus-Ergebnis erfordert eine eigene Auswertung.",
+        note: "Der Wert sank in diesem Test um 0,001535. Die Originalfotos schnitten im Pilotversuch leicht besser ab.",
       },
       {
         nav: "Original und erweitert",
@@ -317,7 +320,7 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
         rows: [
           {
             label: "Messen",
-            value: "Apertus an zurückgehaltenen Produkten testen",
+            value: "Mit mehr zurückgehaltenen Produkten testen",
           },
           {
             label: "Prüfen",
@@ -389,18 +392,15 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
         note: "Conserver la proposition et sa correction permet d’examiner les désaccords.",
       },
       {
-        nav: "Essai local",
-        title: "Que perd-on avec moins de photos d’entraînement ?",
-        body: "Nous avons entraîné des classifieurs sur un encodeur visuel DINOv2 gelé. Le jeu complet devance un échantillon de 30 % préservant les classes rares. Les deux ont été évalués sur les mêmes 1 455 produits réservés.",
+        nav: "Résultats Apertus",
+        title: "Les vues en miroir aident-elles Apertus ?",
+        body: "Nous avons entraîné Apertus v1.5 8B sur 384 photos originales, puis répété l’entraînement avec 17 vues en miroir de plus. Les deux variantes ont été évaluées sur les mêmes 160 images de 152 produits réservés.",
         panelTitle: "Moyenne des macro-F1 des six champs",
         rows: [
-          { label: "Jeu complet · 9 487 images", value: "0.57243" },
-          {
-            label: "Échantillon avec classes rares · 2 846 images",
-            value: "0.55105",
-          },
+          { label: "Original · 384 vues d’entraînement", value: "0.361791" },
+          { label: "Augmenté · 401 vues d’entraînement", value: "0.360256" },
         ],
-        note: "Essai local avec DINOv2. Le résultat officiel d’Apertus nécessite une évaluation distincte.",
+        note: "Le score baisse de 0,001535 sur ce jeu de test. Les photos originales donnent un résultat légèrement meilleur dans cet essai.",
       },
       {
         nav: "Original et augmenté",
@@ -427,7 +427,7 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
         rows: [
           {
             label: "Évaluer",
-            value: "Tester Apertus sur des produits réservés",
+            value: "Répéter le test sur un plus grand nombre de produits",
           },
           {
             label: "Vérifier",
