@@ -106,6 +106,12 @@ const en = {
   nativeNote:
     "The earlier augmentation study evaluated both Adam-trained adapters on the same local holdout, using the frozen checkpoint as the baseline.",
   ridgeTitle: "Earlier Apertus ridge pilot",
+  lockedRefit: "Locked ridge refit on all training data",
+  fittedProducts: "Products used for this refit",
+  measuredParentFit: "Evaluated parent fit",
+  parentHoldoutMacroF1: "Parent fit macro F1 on held-out products",
+  refitHoldoutNote:
+    "This refit used images from the earlier holdout for training. No independent holdout from the training data remained for evaluating the refit.",
   ridgePairs: "Paired ridge experiments",
   pairsIntro:
     "Both runs in each pair use the same held-out products. The interval estimates uncertainty in the change in mean macro F1.",
@@ -280,6 +286,13 @@ const es = {
   nativeNote:
     "El estudio anterior sobre aumento de datos evaluó ambos adaptadores entrenados con Adam en el mismo conjunto local reservado, con el punto de control congelado como referencia.",
   ridgeTitle: "Piloto ridge anterior de Apertus",
+  lockedRefit:
+    "Reajuste ridge con todos los datos de entrenamiento y configuración fijada",
+  fittedProducts: "Productos utilizados en este reajuste",
+  measuredParentFit: "Ajuste previo evaluado",
+  parentHoldoutMacroF1: "F1 macro del ajuste previo en productos reservados",
+  refitHoldoutNote:
+    "Este reajuste usó para el entrenamiento las imágenes reservadas en la evaluación anterior. No quedó un subconjunto independiente de los datos de entrenamiento para evaluar el reajuste.",
   ridgePairs: "Experimentos ridge emparejados",
   pairsIntro:
     "Las dos ejecuciones de cada par usan los mismos productos reservados. El intervalo estima la incertidumbre del cambio en el F1 macro medio.",
@@ -457,6 +470,14 @@ const de = {
   nativeNote:
     "Die frühere Studie zur Datenaugmentierung bewertete beide mit Adam trainierten Adapter auf demselben lokalen Evaluationsdatensatz. Der Checkpoint mit eingefrorenen Gewichten diente als Referenz.",
   ridgeTitle: "Früherer Ridge-Pilotlauf mit Apertus",
+  lockedRefit:
+    "Ridge-Neuanpassung mit allen Trainingsdaten und festgelegter Konfiguration",
+  fittedProducts: "Für diese Neuanpassung verwendete Produkte",
+  measuredParentFit: "Bewertete Vorgängeranpassung",
+  parentHoldoutMacroF1:
+    "Makro-F1 der Vorgängeranpassung für zurückgehaltene Produkte",
+  refitHoldoutNote:
+    "Für diese Neuanpassung wurden auch die zuvor zurückgehaltenen Bilder zum Training verwendet. Damit blieb kein unabhängiger Teil der Trainingsdaten für die Auswertung der Neuanpassung übrig.",
   ridgePairs: "Gepaarte Ridge-Experimente",
   pairsIntro:
     "Beide Läufe eines Paars verwenden dieselben zurückgehaltenen Produkte. Das Intervall schätzt die Unsicherheit der Änderung des mittleren Makro-F1.",
@@ -635,6 +656,14 @@ const fr = {
   nativeNote:
     "L’étude antérieure sur l’augmentation a évalué les deux adaptateurs entraînés avec Adam sur le même jeu local réservé. Le point de contrôle aux poids gelés servait de référence.",
   ridgeTitle: "Premier pilote ridge d’Apertus",
+  lockedRefit:
+    "Réajustement ridge sur toutes les données d’entraînement, à configuration fixée",
+  fittedProducts: "Produits utilisés pour ce réajustement",
+  measuredParentFit: "Ajustement précédent évalué",
+  parentHoldoutMacroF1:
+    "Macro-F1 de l’ajustement précédent sur les produits réservés",
+  refitHoldoutNote:
+    "Ce réajustement a utilisé pour l’entraînement les images précédemment réservées à l’évaluation. Il ne restait donc aucun sous-ensemble indépendant des données d’entraînement pour évaluer le modèle réajusté.",
   ridgePairs: "Expériences ridge appariées",
   pairsIntro:
     "Les deux essais de chaque paire utilisent les mêmes produits réservés. L’intervalle estime l’incertitude sur la variation du macro-F1 moyen.",

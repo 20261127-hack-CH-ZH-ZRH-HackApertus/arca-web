@@ -253,7 +253,7 @@ test("ridge pilot selection and extended cohorts are independent of the Adam pai
   );
 });
 
-test("product-paired intervals preserve their sign and the Kaggle receipt identifies a measured adapter", () => {
+function selectionFixture() {
   const metric = {
     macro_f1: 0.65,
     weighted_f1: 0.8,
@@ -288,7 +288,7 @@ test("product-paired intervals preserve their sign and the Kaggle receipt identi
     fit_images: 21,
     adapter_sha256: candidate.adapter_sha256,
     predictions_sha256: "4".repeat(64),
-    model_source_revision: "3".repeat(40),
+    model_source_revision: pair.source_revision,
     source_revision: "2".repeat(40),
   };
   const selected = {
@@ -300,19 +300,35 @@ test("product-paired intervals preserve their sign and the Kaggle receipt identi
     holdout_images: 10,
     holdout_products: 6,
     adapter_sha256: base.adapter_sha256,
+    checkpoint_sha256: pair.checkpoint_sha256,
+    source_revision: "1".repeat(40),
     comparisons: [pair],
     submission: receipt,
   };
-  const parse = (input: unknown) =>
-    readEvidence({
-      dataset: null,
-      training: null,
-      benchmark: null,
-      selection: input,
-    }).selection;
+  return { selected, receipt, pair };
+}
+
+function parse(input: unknown) {
+  return readEvidence({
+    dataset: null,
+    training: null,
+    benchmark: null,
+    selection: input,
+  }).selection;
+}
+
+test("product-paired intervals preserve their sign and the Kaggle receipt identifies a measured adapter", () => {
+  const { selected, receipt, pair } = selectionFixture();
   deepEqual(parse(selected)?.comparisons[0].interval, [-0.01, 0.02]);
   equal(parse(selected)?.submission?.publicScore, 0);
   equal(parse(selected)?.submission?.privateWithheld, true);
+  equal(
+    parse({
+      ...selected,
+      submission: { ...receipt, model_source_revision: "3".repeat(40) },
+    })?.submission,
+    undefined,
+  );
   equal(
     parse({ ...selected, submission: { ...receipt, fit_images: 20 } })
       ?.submission,
@@ -334,4 +350,62 @@ test("product-paired intervals preserve their sign and the Kaggle receipt identi
     })?.comparisons.length,
     0,
   );
+});
+
+test("the selected all-training receipt carries its own identity and its separately measured parent", () => {
+  const { selected, receipt, pair } = selectionFixture();
+  const refit = {
+    method: "native_apertus_locked_all_training_ridge",
+    source_revision: "6".repeat(40),
+    checkpoint_sha256: pair.checkpoint_sha256,
+    adapter_sha256: "7".repeat(64),
+    source_selection_adapter_sha256: pair.candidate.adapter_sha256,
+    fit_images: 31,
+    fit_products: 14,
+    production_holdout_score: null,
+  };
+  const submission = {
+    ...receipt,
+    model_source_revision: refit.source_revision,
+    adapter_sha256: refit.adapter_sha256,
+    fit_images: refit.fit_images,
+  };
+  const full = { ...selected, refit, submission };
+  const published = parse(full)?.submission;
+  equal(published?.fit, 31);
+  equal(published?.publicScore, receipt.public_score);
+  equal(published?.refit?.products, 14);
+  deepEqual(published?.refit?.parent, {
+    fit: 21,
+    adapter: pair.candidate.adapter_sha256,
+    macro: pair.candidate.macro_f1,
+    holdoutImages: pair.holdout_images,
+    holdoutProducts: pair.holdout_products,
+    sourceRevision: pair.source_revision,
+  });
+  for (const invalid of [
+    { ...full, comparisons: [] },
+    { ...full, refit: null },
+    { ...full, refit: { ...refit, production_holdout_score: 0.9 } },
+    { ...full, checkpoint_sha256: "1".repeat(64) },
+    {
+      ...full,
+      refit: { ...refit, fit_images: 32 },
+      submission: { ...submission, fit_images: 32 },
+    },
+    { ...full, refit: { ...refit, checkpoint_sha256: "8".repeat(64) } },
+    {
+      ...full,
+      refit: { ...refit, source_selection_adapter_sha256: "0".repeat(64) },
+    },
+    {
+      ...full,
+      submission: { ...submission, model_source_revision: "9".repeat(40) },
+    },
+    { ...full, submission: { ...submission, fit_images: 32 } },
+    { ...full, submission: { ...submission, adapter_sha256: "8".repeat(64) } },
+  ]) {
+    equal(parse(invalid)?.submission, undefined);
+  }
+  equal(parse({ ...full, submission: receipt })?.submission?.refit, undefined);
 });

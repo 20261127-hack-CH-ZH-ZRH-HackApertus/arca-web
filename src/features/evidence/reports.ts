@@ -399,9 +399,65 @@ function ridgeComparison(input: unknown) {
 }
 export type RidgeComparison = NonNullable<ReturnType<typeof ridgeComparison>>;
 
+function lockedRefit(
+  input: unknown,
+  comparisons: RidgeComparison[],
+  pilotAdapter: string | undefined,
+  pilotCheckpoint: string | undefined,
+) {
+  const row = object(input);
+  const sourceRevision = hex(row.source_revision, 40);
+  const checkpoint = hex(row.checkpoint_sha256, 64);
+  const adapter = hex(row.adapter_sha256, 64);
+  const parentAdapter = hex(row.source_selection_adapter_sha256, 64);
+  const fit = count(row.fit_images);
+  const products = count(row.fit_products);
+  const pair = comparisons.find(
+    (pair) =>
+      pair.checkpoint === checkpoint &&
+      pair.candidate.adapter === parentAdapter &&
+      pair.candidate.fit + pair.images === fit,
+  );
+  if (
+    row.method !== "native_apertus_locked_all_training_ridge" ||
+    row.production_holdout_score !== null ||
+    !sourceRevision ||
+    !checkpoint ||
+    checkpoint !== pilotCheckpoint ||
+    !adapter ||
+    adapter === pilotAdapter ||
+    comparisons.some((pair) => pair.candidate.adapter === adapter) ||
+    !pair ||
+    !fit ||
+    !products ||
+    products > fit
+  )
+    return undefined;
+  return {
+    sourceRevision,
+    checkpoint,
+    adapter,
+    fit,
+    products,
+    parent: {
+      fit: pair.candidate.fit,
+      adapter: pair.candidate.adapter,
+      macro: pair.candidate.macro,
+      holdoutImages: pair.images,
+      holdoutProducts: pair.products,
+      sourceRevision: pair.sourceRevision,
+    },
+  };
+}
+
 function submissionReceipt(
   input: unknown,
-  measuredArms: { fit: number; adapter: string | undefined }[],
+  measuredArms: {
+    fit: number;
+    adapter: string | undefined;
+    sourceRevision: string | undefined;
+  }[],
+  refit: ReturnType<typeof lockedRefit>,
 ) {
   const item = object(input);
   const adapter = hex(item.adapter_sha256, 64);
@@ -412,6 +468,13 @@ function submissionReceipt(
   const predictions = hex(item.predictions_sha256, 64);
   const modelSource = hex(item.model_source_revision, 40);
   const evidenceSource = hex(item.source_revision, 40);
+  const submittedRefit =
+    refit &&
+    refit.adapter === adapter &&
+    refit.fit === fit &&
+    refit.sourceRevision === modelSource
+      ? refit
+      : undefined;
   if (
     item.competition !== "hackapertus-galaxus" ||
     item.scope !== "public_dev" ||
@@ -423,7 +486,13 @@ function submissionReceipt(
     !predictions ||
     !modelSource ||
     !evidenceSource ||
-    !measuredArms.some((arm) => arm.fit === fit && arm.adapter === adapter)
+    (!submittedRefit &&
+      !measuredArms.some(
+        (arm) =>
+          arm.fit === fit &&
+          arm.adapter === adapter &&
+          arm.sourceRevision === modelSource,
+      ))
   )
     return undefined;
   return {
@@ -435,6 +504,7 @@ function submissionReceipt(
     predictions,
     modelSource,
     evidenceSource,
+    refit: submittedRefit,
     privateWithheld: item.private_score === null,
   };
 }
@@ -461,26 +531,34 @@ function selectionReport(input: unknown) {
   const selection = object(raw.selection);
   const winner = object(selection.winner);
   const adapter = hex(raw.adapter_sha256, 64);
+  const sourceRevision = hex(raw.source_revision, 40);
+  const checkpoint = hex(raw.checkpoint_sha256, 64);
   const comparisons = Array.isArray(raw.comparisons)
     ? raw.comparisons
         .map(ridgeComparison)
         .filter((pair): pair is RidgeComparison => pair !== undefined)
     : [];
   const measuredArms = [
-    { fit: fitImages, adapter },
-    ...comparisons.flatMap((pair) => [pair.baseline, pair.candidate]),
+    { fit: fitImages, adapter, sourceRevision },
+    ...comparisons.map((pair) => ({
+      fit: pair.candidate.fit,
+      adapter: pair.candidate.adapter,
+      sourceRevision: pair.sourceRevision,
+    })),
   ];
   const evaluation = object(raw.evaluation);
   const full = scoredCohort(evaluation.full_holdout);
   const excludingPilot = scoredCohort(evaluation.excluding_pilot);
+  const refit = lockedRefit(raw.refit, comparisons, adapter, checkpoint);
   return {
     model,
     method: raw.method,
-    sourceRevision: string(raw.source_revision),
-    checkpoint: string(raw.checkpoint_sha256),
+    sourceRevision,
+    checkpoint,
     adapter,
     comparisons,
-    submission: submissionReceipt(raw.submission, measuredArms),
+    refit,
+    submission: submissionReceipt(raw.submission, measuredArms, refit),
     fingerprint: string(raw.holdout_ids_sha256),
     fitImages,
     holdoutImages,
