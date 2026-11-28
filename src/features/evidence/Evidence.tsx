@@ -9,6 +9,7 @@ import LiveTraining from "./LiveTraining";
 import { Panel } from "./Presentation";
 import { FindingsView, TrainingView } from "./RunViews";
 import { type Reports, readEvidence, type Section } from "./reports";
+import SelectionView from "./SelectionView";
 import StudyView from "./StudyView";
 
 interface Props {
@@ -97,6 +98,12 @@ export default function Evidence({ section, locale, revision }: Props) {
         </output>
       ) : (
         <>
+          {reports.selection &&
+            (section === "training" ||
+              section === "benchmark" ||
+              section === "findings") && (
+              <SelectionView selection={reports.selection} locale={locale} />
+            )}
           {section === "dataset" &&
             (reports.dataset ? (
               <DatasetView dataset={reports.dataset} locale={locale} />
@@ -116,20 +123,25 @@ export default function Evidence({ section, locale, revision }: Props) {
                 <TrainingView training={reports.training} locale={locale} />
               </>
             ) : (
-              <p data-testid="training-unavailable" className={styles.subtle}>
-                {t.emptyTraining}
-              </p>
+              !reports.selection && (
+                <p data-testid="training-unavailable" className={styles.subtle}>
+                  {t.emptyTraining}
+                </p>
+              )
             ))}
           {section === "benchmark" &&
-            (reports.studies.length > 0 ? (
-              reports.studies.map((study) => (
-                <StudyView key={study.kind} study={study} locale={locale} />
-              ))
-            ) : (
-              <p data-testid="benchmark-unavailable" className={styles.subtle}>
-                {t.emptyBenchmark}
-              </p>
-            ))}
+            (reports.studies.length > 0
+              ? reports.studies.map((study) => (
+                  <StudyView key={study.kind} study={study} locale={locale} />
+                ))
+              : !reports.selection && (
+                  <p
+                    data-testid="benchmark-unavailable"
+                    className={styles.subtle}
+                  >
+                    {t.emptyBenchmark}
+                  </p>
+                ))}
           {section === "findings" && (
             <FindingsView reports={reports} locale={locale} />
           )}

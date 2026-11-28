@@ -286,6 +286,92 @@ function trainingReport(input: unknown) {
   };
 }
 
+function scoring(input: unknown) {
+  const row = object(input);
+  const macro = score(row.macro_f1);
+  const weighted = score(row.weighted_f1);
+  const scored = count(row.scored_cells);
+  if (macro === undefined || weighted === undefined || scored === undefined)
+    return undefined;
+  return { macro, weighted, scored };
+}
+
+function scoredCohort(input: unknown) {
+  const row = object(input);
+  const scores = scoring(input);
+  const images = count(row.images);
+  const products = count(row.products);
+  if (!scores || images === undefined || products === undefined)
+    return undefined;
+  return { ...scores, images, products };
+}
+
+function selectionReport(input: unknown) {
+  const raw = object(input);
+  const model = string(raw.model);
+  if (!model || raw.method !== "native_apertus_class_weighted_ridge")
+    return undefined;
+  const frozen = scoring(raw.frozen);
+  const fitted = scoring(raw.fitted);
+  const fitImages = count(raw.fit_images);
+  const holdoutImages = count(raw.holdout_images);
+  const holdoutProducts = count(raw.holdout_products);
+  if (
+    !frozen ||
+    !fitted ||
+    fitImages === undefined ||
+    holdoutImages === undefined ||
+    holdoutProducts === undefined
+  )
+    return undefined;
+
+  const selection = object(raw.selection);
+  const winner = object(selection.winner);
+  const byDimension = object(object(raw.fitted).by_dimension);
+  const evaluation = object(raw.evaluation);
+  const full = scoredCohort(evaluation.full_holdout);
+  const excludingPilot = scoredCohort(evaluation.excluding_pilot);
+  return {
+    model,
+    method: raw.method,
+    sourceRevision: string(raw.source_revision),
+    checkpoint: string(raw.checkpoint_sha256),
+    adapter: string(raw.adapter_sha256),
+    fingerprint: string(raw.holdout_ids_sha256),
+    fitImages,
+    holdoutImages,
+    holdoutProducts,
+    winner: {
+      ridge: number(winner.ridge),
+      balance: number(winner.balance),
+      macro: score(winner.macro_f1),
+      innerFit: count(selection.inner_fit_rows),
+      innerValidation: count(selection.inner_validation_rows),
+    },
+    frozen,
+    fitted,
+    dimensions: dimensions.flatMap((dimension) => {
+      const row = object(byDimension[dimension]);
+      const macro = score(row.macro_f1);
+      const weighted = score(row.weighted_f1);
+      const support = count(row.support);
+      return macro !== undefined &&
+        weighted !== undefined &&
+        support !== undefined
+        ? [{ dimension, support, macro, weighted }]
+        : [];
+    }),
+    evaluation:
+      full && excludingPilot
+        ? {
+            full,
+            excludingPilot,
+            sourceRevision: string(evaluation.source_revision),
+          }
+        : undefined,
+  };
+}
+
 export function readEvidence(input: unknown) {
   const envelope = object(input);
   if (
@@ -306,6 +392,7 @@ export function readEvidence(input: unknown) {
   return {
     dataset,
     training,
+    selection: selectionReport(envelope.selection),
     studies: [native, metadata, visual].filter(
       (study): study is Comparison => study !== undefined,
     ),
@@ -315,3 +402,4 @@ export function readEvidence(input: unknown) {
 export type Reports = ReturnType<typeof readEvidence>;
 export type Dataset = NonNullable<Reports["dataset"]>;
 export type Training = NonNullable<Reports["training"]>;
+export type Selection = NonNullable<Reports["selection"]>;

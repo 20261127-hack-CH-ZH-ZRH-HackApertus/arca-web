@@ -126,7 +126,12 @@ export function FindingsView({
     maximumFractionDigits: 5,
   });
   const dataset = reports.dataset;
-  if (!dataset && !reports.studies.length && !reports.training) {
+  if (
+    !dataset &&
+    !reports.studies.length &&
+    !reports.training &&
+    !reports.selection
+  ) {
     return (
       <p className={styles.subtle} data-testid="findings-unavailable">
         {t.emptyFindings}

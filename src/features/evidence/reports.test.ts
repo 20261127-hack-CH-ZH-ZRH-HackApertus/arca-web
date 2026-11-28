@@ -5,6 +5,7 @@ import { readEvidence } from "./reports";
 test("missing artifacts and zero scores remain distinct", () => {
   deepEqual(readEvidence({ dataset: null, benchmark: null, training: null }), {
     dataset: undefined,
+    selection: undefined,
     training: undefined,
     studies: [],
   });
@@ -189,5 +190,65 @@ test("paired native adapters keep the frozen baseline, fit metadata and negative
     readEvidence({ dataset: null, benchmark: comparison, training: null })
       .studies.length,
     0,
+  );
+});
+
+test("ridge pilot selection and extended cohorts are independent of the Adam pair", () => {
+  const metrics = {
+    macro_f1: 0.6,
+    weighted_f1: 0.7,
+    scored_cells: 7,
+    by_dimension: { subject: { support: 5, macro_f1: 0.6, weighted_f1: 0.7 } },
+  };
+  const selection = {
+    model: "swiss-ai/Apertus-v1.5-8B",
+    method: "native_apertus_class_weighted_ridge",
+    adapter_sha256: "a".repeat(64),
+    source_revision: "e".repeat(40),
+    fit_images: 10,
+    holdout_images: 5,
+    holdout_products: 3,
+    selection: { winner: { ridge: 0.03, balance: 0 } },
+    frozen: { ...metrics, macro_f1: 0.1 },
+    fitted: metrics,
+    evaluation: {
+      source_revision: "c".repeat(40),
+      full_holdout: { ...metrics, images: 20, products: 15 },
+      excluding_pilot: { ...metrics, macro_f1: 0.4, images: 14, products: 12 },
+    },
+  };
+  const envelope = {
+    dataset: null,
+    benchmark: null,
+    training: null,
+    selection,
+  };
+  const result = readEvidence(envelope);
+  equal(result.studies.length, 0);
+  equal(result.selection?.winner.balance, 0);
+  equal(result.selection?.fitted.macro, 0.6);
+  equal(result.selection?.frozen.macro, 0.1);
+  equal(result.selection?.dimensions[0]?.support, 5);
+  equal(result.selection?.evaluation?.full.images, 20);
+  equal(result.selection?.evaluation?.excludingPilot.macro, 0.4);
+  equal(result.selection?.sourceRevision, selection.source_revision);
+  equal(
+    result.selection?.evaluation?.sourceRevision,
+    selection.evaluation.source_revision,
+  );
+  equal(
+    readEvidence({ ...envelope, selection: { ...selection, evaluation: null } })
+      .selection?.fitted.macro,
+    0.6,
+  );
+  equal(
+    readEvidence({ ...envelope, selection: { ...selection, evaluation: null } })
+      .selection?.evaluation,
+    undefined,
+  );
+  equal(
+    readEvidence({ ...envelope, selection: { ...selection, method: "other" } })
+      .selection,
+    undefined,
   );
 });
