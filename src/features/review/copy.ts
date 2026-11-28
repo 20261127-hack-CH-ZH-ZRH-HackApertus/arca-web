@@ -1,0 +1,228 @@
+import { ReviewError } from "./api";
+export const copy = {
+  en: {
+    history: "Original model prediction",
+    model: "Model prediction",
+    reviewed: "Reviewed value",
+    matching: "All six reviewed labels match the model prediction.",
+    sample: "Try sample photo",
+    attribution: "Photo credit",
+    upload: "Add an image",
+    file: "Product photo",
+    title: "Product name (optional)",
+    titlePlaceholder: "e.g. Glass water bottle",
+    uploadHelp:
+      "JPEG or PNG, up to 5 MiB. Use your own catalogue photos or permitted training images. Dev and final images are for inference only.",
+    add: "Send for review",
+    adding: "Sending image…",
+    list: "Review queue",
+    empty: "Your queue is empty. Add a product photo to start a review.",
+    loading: "Loading the queue…",
+    reload: "Reload queue",
+    failed: "The review service could not be reached.",
+    unauthorized:
+      "Your session has expired. Sign in again to access your queue.",
+    invalidFile: "Choose a JPEG or PNG up to 5 MiB.",
+    invalidTitle: "Enter a title with at most 160 characters.",
+    full: "Your session’s review queue is full.",
+    uploadFailed:
+      "Upload failed. Check the image and your connection, then try again.",
+    decisionFailed:
+      "Your decision could not be saved. Reload the queue and try again.",
+    conflict: "This review has changed. Reloading the latest version…",
+    submitted: "Image added to your queue.",
+    saved: "Review decision saved.",
+    pending: "Pending",
+    approved: "Approved",
+    rejected: "Rejected",
+    image: "Product image",
+    open: "Open review",
+    labels: "Catalogue labels",
+    predicted: "Model suggestion",
+    unavailable:
+      "No model prediction is available. Inspect the image and select all six labels to approve it.",
+    select: "Choose a label",
+    approve: "Approve labels",
+    reject: "Reject image",
+    saving: "Saving decision…",
+    entered: "Received",
+    inspect: "Image review",
+    required: "Choose a value in each of the six dimensions before approving.",
+    expand: "Open full-size image",
+    imageMissing: "The image could not be loaded.",
+    pick: "Select a review to inspect its image.",
+  },
+  es: {
+    history: "Predicción original del modelo",
+    model: "Predicción del modelo",
+    reviewed: "Valor revisado",
+    matching:
+      "Las seis etiquetas revisadas coinciden con la predicción del modelo.",
+    sample: "Probar con una foto de ejemplo",
+    attribution: "Crédito de la foto",
+    upload: "Añadir una imagen",
+    file: "Foto del producto",
+    title: "Nombre del producto (opcional)",
+    titlePlaceholder: "p. ej., botella de agua de vidrio",
+    uploadHelp:
+      "JPEG o PNG, hasta 5 MiB. Usa fotos propias del catálogo o imágenes de entrenamiento permitidas. Los conjuntos dev y final son solo para inferencia.",
+    add: "Enviar a revisión",
+    adding: "Enviando imagen…",
+    list: "Cola de revisión",
+    empty: "Tu cola está vacía. Añade una foto para iniciar una revisión.",
+    loading: "Cargando la cola…",
+    reload: "Recargar la cola",
+    failed: "No se pudo conectar con el servicio de revisión.",
+    unauthorized:
+      "Tu sesión ha caducado. Vuelve a iniciar sesión para acceder a la cola.",
+    invalidFile: "Elige un JPEG o PNG de hasta 5 MiB.",
+    invalidTitle: "Introduce un nombre de hasta 160 caracteres.",
+    full: "La cola de revisión de tu sesión está llena.",
+    uploadFailed:
+      "No se pudo subir la imagen. Comprueba el archivo y la conexión e inténtalo de nuevo.",
+    decisionFailed:
+      "No se pudo guardar tu decisión. Recarga la cola e inténtalo de nuevo.",
+    conflict: "Esta revisión ha cambiado. Se está cargando la última versión…",
+    submitted: "Imagen añadida a tu cola.",
+    saved: "Decisión guardada.",
+    pending: "Pendiente",
+    approved: "Aprobada",
+    rejected: "Rechazada",
+    image: "Imagen del producto",
+    open: "Abrir revisión",
+    labels: "Etiquetas del catálogo",
+    predicted: "Sugerencia del modelo",
+    unavailable:
+      "No hay predicción del modelo. Examina la imagen y selecciona las seis etiquetas para aprobarla.",
+    select: "Elige una etiqueta",
+    approve: "Aprobar etiquetas",
+    reject: "Rechazar imagen",
+    saving: "Guardando decisión…",
+    entered: "Recibida",
+    inspect: "Revisión de imagen",
+    required:
+      "Selecciona un valor en cada una de las seis dimensiones antes de aprobar.",
+    expand: "Abrir la imagen a tamaño completo",
+    imageMissing: "No se pudo cargar la imagen.",
+    pick: "Selecciona una revisión para ver su imagen.",
+  },
+  de: {
+    history: "Ursprünglicher Modellvorschlag",
+    model: "Modellvorschlag",
+    reviewed: "Geprüfter Wert",
+    matching: "Alle sechs geprüften Merkmale entsprechen dem Modellvorschlag.",
+    sample: "Beispielfoto ausprobieren",
+    attribution: "Bildnachweis",
+    upload: "Bild hinzufügen",
+    file: "Produktfoto",
+    title: "Produktname (optional)",
+    titlePlaceholder: "z. B. Trinkflasche aus Glas",
+    uploadHelp:
+      "JPEG oder PNG, bis zu 5 MiB. Eigene Katalogfotos oder freigegebene Trainingsbilder verwenden. Dev- und Final-Bilder dienen nur der Inferenz.",
+    add: "Zur Prüfung senden",
+    adding: "Bild wird gesendet…",
+    list: "Prüfliste",
+    empty:
+      "Die Prüfliste ist leer. Füge ein Produktfoto hinzu, um eine Prüfung zu starten.",
+    loading: "Prüfliste wird geladen…",
+    reload: "Prüfliste neu laden",
+    failed: "Der Prüfdienst ist nicht erreichbar.",
+    unauthorized:
+      "Deine Sitzung ist abgelaufen. Melde dich erneut an, um die Prüfliste zu öffnen.",
+    invalidFile: "Wähle ein JPEG- oder PNG-Bild mit höchstens 5 MiB.",
+    invalidTitle: "Gib einen Namen mit höchstens 160 Zeichen ein.",
+    full: "Die Prüfliste für diese Sitzung ist voll.",
+    uploadFailed:
+      "Das Hochladen ist fehlgeschlagen. Prüfe das Bild und die Verbindung und versuche es erneut.",
+    decisionFailed:
+      "Die Entscheidung konnte nicht gespeichert werden. Lade die Prüfliste neu und versuche es erneut.",
+    conflict:
+      "Diese Prüfung wurde geändert. Die aktuelle Version wird geladen…",
+    submitted: "Bild zur Prüfliste hinzugefügt.",
+    saved: "Prüfentscheidung gespeichert.",
+    pending: "Ausstehend",
+    approved: "Freigegeben",
+    rejected: "Abgelehnt",
+    image: "Produktbild",
+    open: "Prüfung öffnen",
+    labels: "Katalogmerkmale",
+    predicted: "Modellvorschlag",
+    unavailable:
+      "Kein Modellvorschlag verfügbar. Prüfe das Bild und wähle zur Freigabe alle sechs Merkmale aus.",
+    select: "Merkmal auswählen",
+    approve: "Merkmale freigeben",
+    reject: "Bild ablehnen",
+    saving: "Entscheidung wird gespeichert…",
+    entered: "Eingegangen",
+    inspect: "Bildprüfung",
+    required:
+      "Wähle vor der Freigabe für jede der sechs Dimensionen einen Wert aus.",
+    expand: "Bild in Originalgröße öffnen",
+    imageMissing: "Das Bild konnte nicht geladen werden.",
+    pick: "Wähle eine Prüfung aus, um das Bild zu sehen.",
+  },
+  fr: {
+    history: "Prédiction initiale du modèle",
+    model: "Prédiction du modèle",
+    reviewed: "Valeur révisée",
+    matching:
+      "Les six attributs révisés correspondent à la prédiction du modèle.",
+    sample: "Essayer la photo de démonstration",
+    attribution: "Crédit photo",
+    upload: "Ajouter une image",
+    file: "Photo du produit",
+    title: "Nom du produit (facultatif)",
+    titlePlaceholder: "p. ex. gourde en verre",
+    uploadHelp:
+      "JPEG ou PNG, jusqu’à 5 Mio. Utilisez vos photos de catalogue ou des images d’entraînement autorisées. Les jeux dev et final sont réservés à l’inférence.",
+    add: "Envoyer pour examen",
+    adding: "Envoi de l’image…",
+    list: "File de révision",
+    empty: "Votre file est vide. Ajoutez une photo de produit pour commencer.",
+    loading: "Chargement de la file…",
+    reload: "Recharger la file",
+    failed: "Le service de révision est inaccessible.",
+    unauthorized:
+      "Votre session a expiré. Reconnectez-vous pour accéder à votre file.",
+    invalidFile: "Choisissez un fichier JPEG ou PNG de 5 Mio maximum.",
+    invalidTitle: "Saisissez un nom de 160 caractères maximum.",
+    full: "La file de révision de votre session est pleine.",
+    uploadFailed:
+      "L’envoi a échoué. Vérifiez l’image et votre connexion, puis réessayez.",
+    decisionFailed:
+      "Votre décision n’a pas pu être enregistrée. Rechargez la file et réessayez.",
+    conflict: "Cet examen a été modifié. Chargement de la dernière version…",
+    submitted: "Image ajoutée à votre file.",
+    saved: "Décision enregistrée.",
+    pending: "En attente",
+    approved: "Approuvée",
+    rejected: "Rejetée",
+    image: "Image du produit",
+    open: "Ouvrir l’examen",
+    labels: "Attributs du catalogue",
+    predicted: "Suggestion du modèle",
+    unavailable:
+      "Aucune prédiction du modèle n’est disponible. Examinez l’image et renseignez les six attributs avant de l’approuver.",
+    select: "Choisir un attribut",
+    approve: "Approuver les attributs",
+    reject: "Rejeter l’image",
+    saving: "Enregistrement de la décision…",
+    entered: "Reçue",
+    inspect: "Examen de l’image",
+    required:
+      "Attribuez une valeur à chacune des six dimensions avant d’approuver.",
+    expand: "Ouvrir l’image en taille réelle",
+    imageMissing: "L’image n’a pas pu être chargée.",
+    pick: "Sélectionnez un examen pour voir son image.",
+  },
+} as const;
+
+export type Message = keyof (typeof copy)["en"];
+export function errorMessage(error: unknown, fallback: Message): Message {
+  if (
+    error instanceof ReviewError &&
+    (error.status === 401 || error.status === 403)
+  )
+    return "unauthorized";
+  return fallback;
+}
