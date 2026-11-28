@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { copy, type Locale } from "./copy";
 import DatasetView from "./DatasetView";
 import styles from "./Evidence.module.css";
+import LiveTraining from "./LiveTraining";
 import { Panel } from "./Presentation";
 import { FindingsView, TrainingView } from "./RunViews";
 import { type Reports, readEvidence, type Section } from "./reports";
@@ -69,6 +70,9 @@ export default function Evidence({ section, locale, revision }: Props) {
       </header>
       {section === "architecture" && (
         <WorkflowCanvas locale={locale} counts={reports?.dataset} />
+      )}
+      {section === "training" && (
+        <LiveTraining locale={locale} revision={revision} />
       )}
       {failed ? (
         <div
