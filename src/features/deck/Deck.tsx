@@ -164,6 +164,14 @@ function Slide({
         </dl>
         <p className={styles.note}>
           {current.note}
+          {slides[index] === "benchmark" && (
+            <>
+              {" "}
+              <a href="https://www.kaggle.com/competitions/hackapertus-galaxus/leaderboard">
+                {text.leaderboardLink} ↗
+              </a>
+            </>
+          )}
           {scored && (
             <>
               {" "}

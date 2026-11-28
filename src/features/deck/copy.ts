@@ -19,11 +19,13 @@ interface DeckCopy {
   print: string;
   team: string;
   benchmarkLink: string;
+  leaderboardLink: string;
   slides: DeckSlide[];
 }
 
 export const deckCopy: Record<DeckLanguage, DeckCopy> = {
   en: {
+    leaderboardLink: "Kaggle leaderboard",
     team: "Kaggle team",
     benchmarkLink: "Benchmark details (demo sign-in)",
     print: "Print slides",
@@ -75,15 +77,14 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
       },
       {
         nav: "Apertus results",
-        title: "Which training method worked best?",
-        body: "We fitted the answer weights of Apertus v1.5 8B on 384 original photos. We compared the frozen model, Adam and ridge on the same 160 images from 152 held-out products.",
-        panelTitle: "Mean macro F1 across six fields",
+        title: "More training photos improved both scores.",
+        body: "We fitted the Apertus v1.5 8B ridge adapter on 3,072 original photos. Kaggle scored 5,261 public development images. Our local test covered 2,382 other images from 1,455 held-out products.",
+        panelTitle: "Selected entry · mean macro F1",
         rows: [
-          { label: "Frozen checkpoint", value: "0.118006" },
-          { label: "Adam", value: "0.361791" },
-          { label: "Ridge · selected", value: "0.637505" },
+          { label: "Kaggle · public development", value: "0.68568" },
+          { label: "Local · held-out products", value: "0.688313" },
         ],
-        note: "On this local holdout, ridge also reached a weighted F1 of 0.794238.",
+        note: "With 384 training photos, the scores were 0.57095 on Kaggle and 0.563917 locally. We selected entry #59053364 for final judging.",
       },
       {
         nav: "Original vs. augmented",
@@ -123,6 +124,7 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
     ],
   },
   es: {
+    leaderboardLink: "Clasificación de Kaggle",
     team: "Equipo de Kaggle",
     benchmarkLink: "Detalles del resultado (acceso de demostración)",
     print: "Imprimir diapositivas",
@@ -180,15 +182,14 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
       },
       {
         nav: "Resultados de Apertus",
-        title: "¿Qué método dio mejor resultado?",
-        body: "Ajustamos los pesos de las respuestas de Apertus v1.5 8B con 384 fotos originales. Evaluamos el modelo sin ajustar, Adam y ridge con las mismas 160 imágenes de 152 productos reservados.",
-        panelTitle: "F1 macro media de los seis campos",
+        title: "Más fotos mejoraron ambos resultados.",
+        body: "Ajustamos el adaptador ridge de Apertus v1.5 8B con 3072 fotos originales. Kaggle evaluó 5261 imágenes del conjunto público de desarrollo. La prueba local usó otras 2382 imágenes de 1455 productos reservados.",
+        panelTitle: "Envío seleccionado · F1 macro media",
         rows: [
-          { label: "Modelo sin ajustar", value: "0.118006" },
-          { label: "Adam", value: "0.361791" },
-          { label: "Ridge · seleccionado", value: "0.637505" },
+          { label: "Kaggle · desarrollo público", value: "0.68568" },
+          { label: "Local · productos reservados", value: "0.688313" },
         ],
-        note: "En esta evaluación local, ridge también alcanzó una F1 ponderada de 0,794238.",
+        note: "Con 384 fotos de entrenamiento, obtuvimos 0,57095 en Kaggle y 0,563917 en la prueba local. Seleccionamos el envío n.º 59053364 para la evaluación final.",
       },
       {
         nav: "Original y ampliado",
@@ -231,6 +232,7 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
     ],
   },
   de: {
+    leaderboardLink: "Kaggle-Rangliste",
     team: "Kaggle-Team",
     benchmarkLink: "Messwerte öffnen (Demo-Anmeldung)",
     print: "Folien drucken",
@@ -282,15 +284,17 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
       },
       {
         nav: "Apertus-Ergebnisse",
-        title: "Welche Methode schnitt am besten ab?",
-        body: "Mit 384 Originalfotos passten wir die Antwortgewichte von Apertus v1.5 8B an. Den unveränderten Ausgangsstand, Adam und Ridge verglichen wir auf denselben 160 Bildern von 152 zurückgehaltenen Produkten.",
-        panelTitle: "Mittlerer Makro-F1 über sechs Felder",
+        title: "Mehr Trainingsfotos verbesserten beide Werte.",
+        body: "Wir trainierten den Ridge-Adapter von Apertus v1.5 8B mit 3’072 Originalfotos. Kaggle bewertete 5’261 Bilder im öffentlichen Entwicklungsdatensatz. Unser lokaler Test umfasste weitere 2’382 Bilder von 1’455 zurückgehaltenen Produkten.",
+        panelTitle: "Ausgewählte Einreichung · mittlerer Makro-F1",
         rows: [
-          { label: "Unverändertes Modell", value: "0.118006" },
-          { label: "Adam", value: "0.361791" },
-          { label: "Ridge · ausgewählt", value: "0.637505" },
+          {
+            label: "Kaggle · öffentlicher Entwicklungsdatensatz",
+            value: "0.68568",
+          },
+          { label: "Lokal · zurückgehaltene Produkte", value: "0.688313" },
         ],
-        note: "Ridge erzielte im lokalen Test auch einen gewichteten F1-Wert von 0,794238.",
+        note: "Mit 384 Trainingsfotos erreichten wir 0,57095 bei Kaggle und 0,563917 im lokalen Test. Für die Schlusswertung wählten wir Einreichung Nr. 59053364.",
       },
       {
         nav: "Original und erweitert",
@@ -333,6 +337,7 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
     ],
   },
   fr: {
+    leaderboardLink: "Classement Kaggle",
     team: "Équipe Kaggle",
     benchmarkLink: "Détail des mesures (connexion démo)",
     print: "Imprimer les diapositives",
@@ -390,15 +395,14 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
       },
       {
         nav: "Résultats Apertus",
-        title: "Quelle méthode obtient le meilleur score ?",
-        body: "Nous avons ajusté les poids de réponse d’Apertus v1.5 8B sur 384 photos originales. Le modèle gelé, Adam et ridge ont été évalués sur les mêmes 160 images de 152 produits réservés.",
-        panelTitle: "Moyenne des macro-F1 des six champs",
+        title: "Plus de photos ont amélioré les deux scores.",
+        body: "Nous avons ajusté l’adaptateur ridge d’Apertus v1.5 8B sur 3 072 photos originales. Kaggle a évalué 5 261 images du jeu public de développement. Le test local portait sur 2 382 autres images de 1 455 produits réservés.",
+        panelTitle: "Soumission retenue · macro-F1 moyen",
         rows: [
-          { label: "Modèle gelé", value: "0.118006" },
-          { label: "Adam", value: "0.361791" },
-          { label: "Ridge · retenu", value: "0.637505" },
+          { label: "Kaggle · jeu public de développement", value: "0.68568" },
+          { label: "Local · produits réservés", value: "0.688313" },
         ],
-        note: "Sur ce jeu de test local, ridge atteint aussi un F1 pondéré de 0,794238.",
+        note: "Avec 384 photos d’entraînement, les scores étaient de 0,57095 sur Kaggle et de 0,563917 sur le test local. Nous avons retenu la soumission nº 59053364 pour le classement final.",
       },
       {
         nav: "Original et augmenté",
