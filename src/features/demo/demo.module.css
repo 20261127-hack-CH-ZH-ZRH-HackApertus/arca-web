@@ -28,7 +28,6 @@
   background: #101616;
   display: block;
 }
-.main figcaption,
 .error {
   display: flex;
   align-items: center;
@@ -46,7 +45,6 @@
   text-align: center;
 }
 .pending svg,
-.main figcaption a,
 .nav span {
   color: var(--accent);
 }
@@ -81,4 +79,83 @@
 }
 .nav a:first-child span {
   color: inherit;
+}
+
+.edition {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.edition legend,
+.files h2 {
+  margin: 0 0 0.65rem;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.choices,
+.fileLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.choice {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--surface);
+  cursor: pointer;
+}
+.choice:has(input:checked) {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.choice:has(input:disabled) {
+  color: var(--muted);
+  border-style: dashed;
+  cursor: default;
+}
+.choice:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.choice input {
+  margin: 0;
+  accent-color: var(--accent);
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+}
+.choice input:focus-visible {
+  outline: none;
+}
+.choice small {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.main figcaption {
+  padding: 1rem 1.25rem;
+  color: var(--muted);
+}
+.files {
+  margin-top: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--edge);
+}
+.fileLinks {
+  column-gap: 1.5rem;
+}
+.fileLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  color: var(--accent);
+  text-underline-offset: 0.22em;
 }

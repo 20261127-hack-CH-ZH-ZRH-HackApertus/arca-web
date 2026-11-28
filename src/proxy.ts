@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { type NextRequest, NextResponse } from "next/server";
-import { demoMedia } from "@/features/demo/media";
+import { demoMedia, demoMediaOrigins } from "@/features/demo/media";
 import { observeCsp, publicOrigin } from "@/lib/api-server/config";
 
 export function proxy(request: NextRequest) {
@@ -10,11 +10,11 @@ export function proxy(request: NextRequest) {
   const socketOrigin = origin
     ? `${origin.protocol === "https:" ? "wss:" : "ws:"}//${origin.host}`
     : "";
-  const demoOrigin = /^\/demo\/?$/.test(request.nextUrl.pathname)
-    ? demoMedia()?.origin
-    : null;
-  const externalMedia =
-    demoOrigin && demoOrigin !== configuredOrigin ? ` ${demoOrigin}` : "";
+  const mediaOrigins = demoMediaOrigins(
+    request.nextUrl.pathname,
+    demoMedia(),
+    configuredOrigin,
+  );
   const policy = [
     "default-src 'none'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,
@@ -22,7 +22,7 @@ export function proxy(request: NextRequest) {
     "img-src 'self' data: blob:",
     "font-src 'self'",
     `connect-src 'self' ${socketOrigin}`.trim(),
-    `media-src 'self' blob:${externalMedia}`,
+    ["media-src 'self' blob:", ...mediaOrigins].join(" "),
     "worker-src 'self'",
     "manifest-src 'self'",
     "frame-ancestors 'none'",
