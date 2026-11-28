@@ -77,14 +77,15 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
       },
       {
         nav: "Apertus results",
-        title: "More training photos improved both scores.",
-        body: "We fitted the Apertus v1.5 8B ridge adapter on 3,072 original photos. Kaggle scored 5,261 public development images. Our local test covered 2,382 other images from 1,455 held-out products.",
-        panelTitle: "Selected entry · mean macro F1",
+        title: "Training on all eligible photos raised the public score.",
+        body: "We refitted the native Apertus ridge adapter on all 11,869 eligible original photos. Kaggle evaluated 5,261 development images. Entry #59053937 was selected for final judging.",
+        panelTitle: "Kaggle public development · mean macro F1",
         rows: [
-          { label: "Kaggle · public development", value: "0.68568" },
-          { label: "Local · held-out products", value: "0.688313" },
+          { label: "3,072 training originals", value: "0.68568" },
+          { label: "9,487 training originals", value: "0.74541" },
+          { label: "11,869 originals · selected", value: "0.75073" },
         ],
-        note: "With 384 training photos, the scores were 0.57095 on Kaggle and 0.563917 locally. We selected entry #59053364 for final judging.",
+        note: "Before the final refit, the 9,487-photo model scored 0.748167 locally on 2,382 images from 1,455 held-out products. The refit included those images.",
       },
       {
         nav: "Original vs. augmented",
@@ -182,14 +183,15 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
       },
       {
         nav: "Resultados de Apertus",
-        title: "Más fotos mejoraron ambos resultados.",
-        body: "Ajustamos el adaptador ridge de Apertus v1.5 8B con 3072 fotos originales. Kaggle evaluó 5261 imágenes del conjunto público de desarrollo. La prueba local usó otras 2382 imágenes de 1455 productos reservados.",
-        panelTitle: "Envío seleccionado · F1 macro media",
+        title: "Entrenar con todas las fotos mejoró la puntuación pública.",
+        body: "Reajustamos el adaptador ridge de Apertus con las 11 869 fotos originales aptas. Kaggle evaluó 5261 imágenes de desarrollo. Seleccionamos el envío n.º 59053937 para la evaluación final.",
+        panelTitle: "Kaggle · F1 macro media en desarrollo público",
         rows: [
-          { label: "Kaggle · desarrollo público", value: "0.68568" },
-          { label: "Local · productos reservados", value: "0.688313" },
+          { label: "3072 originales", value: "0.68568" },
+          { label: "9487 originales", value: "0.74541" },
+          { label: "11 869 originales · seleccionado", value: "0.75073" },
         ],
-        note: "Con 384 fotos de entrenamiento, obtuvimos 0,57095 en Kaggle y 0,563917 en la prueba local. Seleccionamos el envío n.º 59053364 para la evaluación final.",
+        note: "Antes del ajuste final, el modelo entrenado con 9487 fotos obtuvo 0,748167 en 2382 imágenes de 1455 productos reservados. El ajuste final incluyó esas imágenes.",
       },
       {
         nav: "Original y ampliado",
@@ -284,17 +286,16 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
       },
       {
         nav: "Apertus-Ergebnisse",
-        title: "Mehr Trainingsfotos verbesserten beide Werte.",
-        body: "Wir trainierten den Ridge-Adapter von Apertus v1.5 8B mit 3’072 Originalfotos. Kaggle bewertete 5’261 Bilder im öffentlichen Entwicklungsdatensatz. Unser lokaler Test umfasste weitere 2’382 Bilder von 1’455 zurückgehaltenen Produkten.",
-        panelTitle: "Ausgewählte Einreichung · mittlerer Makro-F1",
+        title: "Alle Trainingsfotos verbesserten den öffentlichen Wert.",
+        body: "Für den endgültigen Ridge-Adapter von Apertus nutzten wir alle 11’869 geeigneten Originalfotos. Kaggle bewertete 5’261 Entwicklungsbilder. Für die Schlusswertung wählten wir Einreichung Nr. 59053937.",
+        panelTitle:
+          "Kaggle · mittlerer Makro-F1 im öffentlichen Entwicklungssatz",
         rows: [
-          {
-            label: "Kaggle · öffentlicher Entwicklungsdatensatz",
-            value: "0.68568",
-          },
-          { label: "Lokal · zurückgehaltene Produkte", value: "0.688313" },
+          { label: "3’072 Trainingsoriginale", value: "0.68568" },
+          { label: "9’487 Trainingsoriginale", value: "0.74541" },
+          { label: "11’869 Originale · ausgewählt", value: "0.75073" },
         ],
-        note: "Mit 384 Trainingsfotos erreichten wir 0,57095 bei Kaggle und 0,563917 im lokalen Test. Für die Schlusswertung wählten wir Einreichung Nr. 59053364.",
+        note: "Das Modell mit 9’487 Trainingsfotos erreichte lokal 0,748167 auf 2’382 Bildern von 1’455 zurückgehaltenen Produkten. Beim letzten Training wurden diese Bilder einbezogen.",
       },
       {
         nav: "Original und erweitert",
@@ -395,14 +396,16 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
       },
       {
         nav: "Résultats Apertus",
-        title: "Plus de photos ont amélioré les deux scores.",
-        body: "Nous avons ajusté l’adaptateur ridge d’Apertus v1.5 8B sur 3 072 photos originales. Kaggle a évalué 5 261 images du jeu public de développement. Le test local portait sur 2 382 autres images de 1 455 produits réservés.",
-        panelTitle: "Soumission retenue · macro-F1 moyen",
+        title: "Toutes les photos ont amélioré le score public.",
+        body: "Nous avons réajusté l’adaptateur ridge d’Apertus sur les 11 869 photos originales admissibles. Kaggle a évalué 5 261 images de développement. La soumission nº 59053937 a été retenue pour le classement final.",
+        panelTitle:
+          "Kaggle · macro-F1 moyen sur le jeu public de développement",
         rows: [
-          { label: "Kaggle · jeu public de développement", value: "0.68568" },
-          { label: "Local · produits réservés", value: "0.688313" },
+          { label: "3 072 photos originales", value: "0.68568" },
+          { label: "9 487 photos originales", value: "0.74541" },
+          { label: "11 869 originales · retenu", value: "0.75073" },
         ],
-        note: "Avec 384 photos d’entraînement, les scores étaient de 0,57095 sur Kaggle et de 0,563917 sur le test local. Nous avons retenu la soumission nº 59053364 pour le classement final.",
+        note: "Le modèle entraîné sur 9 487 photos a obtenu 0,748167 sur 2 382 images de 1 455 produits réservés. Le dernier entraînement a ensuite intégré ces images.",
       },
       {
         nav: "Original et augmenté",
