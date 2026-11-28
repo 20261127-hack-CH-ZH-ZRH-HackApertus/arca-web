@@ -1,0 +1,222 @@
+.view {
+  --e-gap: clamp(1rem, 2.5vw, 2rem);
+  --e-small: 0.875rem;
+  --e-large: clamp(1.65rem, 4vw, 3.15rem);
+  --e-radius: 1.6rem;
+  display: grid;
+  gap: var(--e-gap);
+  min-width: 0;
+  color: var(--ink);
+}
+.view header {
+  display: grid;
+  gap: 0.35rem;
+}
+.view h1,
+.view h2,
+.view h3,
+.view p,
+.view dl,
+.view dd {
+  margin: 0;
+}
+.view h1 {
+  font-size: var(--e-large);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.047em;
+}
+.view h2 {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 550;
+  line-height: 1.25;
+  letter-spacing: -0.024em;
+}
+.view h3 {
+  font-size: 1rem;
+  font-weight: 550;
+}
+.view p {
+  line-height: 1.55;
+}
+.intro,
+.subtle {
+  color: var(--muted);
+}
+.intro {
+  max-width: 65ch;
+}
+.panel {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--e-radius);
+  background:
+    radial-gradient(
+      ellipse at 0% 100%,
+      color-mix(in srgb, var(--accent) 6%, transparent),
+      transparent 50%
+    ),
+    var(--surface);
+  padding: clamp(1.1rem, 2.5vw, 1.8rem);
+}
+.stack {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.75rem;
+}
+.metrics > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  min-width: 0;
+}
+.metrics dt,
+.subtle,
+.details {
+  font-size: var(--e-small);
+}
+.metrics dt {
+  color: var(--muted);
+}
+.metrics dd {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.2rem, 2.4vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.controls,
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+.view button,
+.view select {
+  padding: 0.55rem 0.95rem;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  font: inherit;
+  max-width: 100%;
+}
+.view button,
+.view select,
+.view summary {
+  cursor: pointer;
+}
+.view :is(button, select, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.message {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  font-size: var(--e-small);
+  font-variant-numeric: tabular-nums;
+}
+.table th,
+.table td {
+  text-align: start;
+  padding: 0.7rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+.table tr > :first-child {
+  padding-inline-start: 0;
+}
+.table tr > :last-child {
+  padding-inline-end: 0;
+}
+.table thead th {
+  color: var(--muted);
+  font-weight: 500;
+}
+.table th[scope="row"] {
+  font-weight: 500;
+}
+.table caption {
+  text-align: start;
+  font-weight: 550;
+  margin-block-end: 0.5rem;
+}
+.table code,
+.details dd {
+  overflow-wrap: anywhere;
+}
+.table tr:last-child td,
+.table tr:last-child th[scope="row"] {
+  border-bottom: 0;
+}
+.details {
+  display: grid;
+  gap: 0.7rem;
+}
+.details div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) minmax(0, 2fr);
+  gap: 1rem;
+}
+.details dt {
+  color: var(--muted);
+}
+.tracks {
+  display: grid;
+  gap: 0.4rem;
+}
+.bar {
+  width: 100%;
+  min-width: 4rem;
+  accent-color: var(--accent);
+}
+.legend {
+  color: var(--muted);
+  font-size: var(--e-small);
+}
+.view meter,
+.view progress {
+  accent-color: var(--accent);
+}
+.view details {
+  max-width: 100%;
+}
+.view summary {
+  color: var(--ink);
+  padding-block: 0.35rem;
+}
+@media (max-width: 35rem) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metrics > div {
+    padding: 0.7rem;
+    gap: 0.6rem;
+  }
+  .table th,
+  .table td {
+    padding: 0.5rem 0.4rem;
+  }
+}
