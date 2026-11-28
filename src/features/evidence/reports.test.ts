@@ -252,3 +252,86 @@ test("ridge pilot selection and extended cohorts are independent of the Adam pai
     undefined,
   );
 });
+
+test("product-paired intervals preserve their sign and the Kaggle receipt identifies a measured adapter", () => {
+  const metric = {
+    macro_f1: 0.65,
+    weighted_f1: 0.8,
+    scored_cells: 10,
+    by_dimension: {},
+  };
+  const base = { ...metric, fit_images: 20, adapter_sha256: "a".repeat(64) };
+  const candidate = { ...base, fit_images: 21, adapter_sha256: "b".repeat(64) };
+  const pair = {
+    source_revision: "c".repeat(40),
+    protocol_sha256: "d".repeat(64),
+    checkpoint_sha256: "e".repeat(64),
+    holdout_ids_sha256: "f".repeat(64),
+    holdout_products: 6,
+    holdout_images: 10,
+    baseline: base,
+    candidate,
+    candidate_minus_baseline: { macro_f1: 0, weighted_f1: 0 },
+    macro_f1_bootstrap: {
+      unit: "product",
+      scored_replicates: 1000,
+      percentile_95_interval: [-0.01, 0.02],
+    },
+  };
+  const receipt = {
+    competition: "hackapertus-galaxus",
+    scope: "public_dev",
+    submission_id: 5,
+    public_images: 50,
+    public_score: 0,
+    private_score: null,
+    fit_images: 21,
+    adapter_sha256: candidate.adapter_sha256,
+    predictions_sha256: "4".repeat(64),
+    model_source_revision: "3".repeat(40),
+    source_revision: "2".repeat(40),
+  };
+  const selected = {
+    model: "Apertus",
+    method: "native_apertus_class_weighted_ridge",
+    frozen: metric,
+    fitted: metric,
+    fit_images: 20,
+    holdout_images: 10,
+    holdout_products: 6,
+    adapter_sha256: base.adapter_sha256,
+    comparisons: [pair],
+    submission: receipt,
+  };
+  const parse = (input: unknown) =>
+    readEvidence({
+      dataset: null,
+      training: null,
+      benchmark: null,
+      selection: input,
+    }).selection;
+  deepEqual(parse(selected)?.comparisons[0].interval, [-0.01, 0.02]);
+  equal(parse(selected)?.submission?.publicScore, 0);
+  equal(parse(selected)?.submission?.privateWithheld, true);
+  equal(
+    parse({ ...selected, submission: { ...receipt, fit_images: 20 } })
+      ?.submission,
+    undefined,
+  );
+  equal(
+    parse({
+      ...selected,
+      submission: { ...receipt, adapter_sha256: "9".repeat(64) },
+    })?.submission,
+    undefined,
+  );
+  equal(parse({ ...selected, comparisons: null })?.comparisons.length, 0);
+  equal(parse({ ...selected, comparisons: null })?.submission, undefined);
+  equal(
+    parse({
+      ...selected,
+      comparisons: [{ ...pair, macro_f1_bootstrap: { unit: "image" } }],
+    })?.comparisons.length,
+    0,
+  );
+});

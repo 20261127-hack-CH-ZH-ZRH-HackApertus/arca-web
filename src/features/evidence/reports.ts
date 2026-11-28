@@ -306,6 +306,139 @@ function scoredCohort(input: unknown) {
   return { ...scores, images, products };
 }
 
+function scoresByDimension(input: unknown) {
+  const byDimension = object(input);
+  return dimensions.flatMap((dimension) => {
+    const row = object(byDimension[dimension]);
+    const macro = score(row.macro_f1);
+    const weighted = score(row.weighted_f1);
+    const support = count(row.support);
+    return macro !== undefined &&
+      weighted !== undefined &&
+      support !== undefined
+      ? [{ dimension, support, macro, weighted }]
+      : [];
+  });
+}
+
+function hex(value: unknown, length: 40 | 64) {
+  return typeof value === "string" &&
+    value.length === length &&
+    /^[0-9a-f]+$/.test(value)
+    ? value
+    : undefined;
+}
+
+function ridgeArm(input: unknown) {
+  const row = object(input);
+  const scores = scoring(row);
+  const fit = count(row.fit_images);
+  const adapter = hex(row.adapter_sha256, 64);
+  if (!scores || !fit || !adapter) return undefined;
+  return {
+    ...scores,
+    fit,
+    adapter,
+    dimensions: scoresByDimension(row.by_dimension),
+  };
+}
+
+function ridgeComparison(input: unknown) {
+  const row = object(input);
+  const sourceRevision = hex(row.source_revision, 40);
+  const checkpoint = hex(row.checkpoint_sha256, 64);
+  const protocol = hex(row.protocol_sha256, 64);
+  const fingerprint = hex(row.holdout_ids_sha256, 64);
+  const baseline = ridgeArm(row.baseline);
+  const candidate = ridgeArm(row.candidate);
+  const images = count(row.holdout_images);
+  const products = count(row.holdout_products);
+  const changes = object(row.candidate_minus_baseline);
+  const macroDelta = number(changes.macro_f1);
+  const weightedDelta = number(changes.weighted_f1);
+  const bootstrap = object(row.macro_f1_bootstrap);
+  const replicates = count(bootstrap.scored_replicates);
+  const interval = bootstrap.percentile_95_interval;
+  if (
+    !sourceRevision ||
+    !checkpoint ||
+    !protocol ||
+    !fingerprint ||
+    !baseline ||
+    !candidate ||
+    !images ||
+    !products ||
+    macroDelta === undefined ||
+    weightedDelta === undefined ||
+    bootstrap.unit !== "product" ||
+    !replicates ||
+    !Array.isArray(interval) ||
+    interval.length !== 2 ||
+    number(interval[0]) === undefined ||
+    number(interval[1]) === undefined ||
+    interval[0] > interval[1]
+  )
+    return undefined;
+  return {
+    sourceRevision,
+    checkpoint,
+    protocol,
+    fingerprint,
+    baseline,
+    candidate,
+    images,
+    products,
+    macroDelta,
+    weightedDelta,
+    replicates,
+    interval: [interval[0] as number, interval[1] as number] as [
+      number,
+      number,
+    ],
+  };
+}
+export type RidgeComparison = NonNullable<ReturnType<typeof ridgeComparison>>;
+
+function submissionReceipt(
+  input: unknown,
+  measuredArms: { fit: number; adapter: string | undefined }[],
+) {
+  const item = object(input);
+  const adapter = hex(item.adapter_sha256, 64);
+  const fit = count(item.fit_images);
+  const id = count(item.submission_id);
+  const publicScore = score(item.public_score);
+  const publicImages = count(item.public_images);
+  const predictions = hex(item.predictions_sha256, 64);
+  const modelSource = hex(item.model_source_revision, 40);
+  const evidenceSource = hex(item.source_revision, 40);
+  if (
+    item.competition !== "hackapertus-galaxus" ||
+    item.scope !== "public_dev" ||
+    !adapter ||
+    !fit ||
+    !id ||
+    !publicImages ||
+    publicScore === undefined ||
+    !predictions ||
+    !modelSource ||
+    !evidenceSource ||
+    !measuredArms.some((arm) => arm.fit === fit && arm.adapter === adapter)
+  )
+    return undefined;
+  return {
+    id,
+    fit,
+    adapter,
+    publicImages,
+    publicScore,
+    predictions,
+    modelSource,
+    evidenceSource,
+    privateWithheld: item.private_score === null,
+  };
+}
+
 function selectionReport(input: unknown) {
   const raw = object(input);
   const model = string(raw.model);
@@ -327,7 +460,16 @@ function selectionReport(input: unknown) {
 
   const selection = object(raw.selection);
   const winner = object(selection.winner);
-  const byDimension = object(object(raw.fitted).by_dimension);
+  const adapter = hex(raw.adapter_sha256, 64);
+  const comparisons = Array.isArray(raw.comparisons)
+    ? raw.comparisons
+        .map(ridgeComparison)
+        .filter((pair): pair is RidgeComparison => pair !== undefined)
+    : [];
+  const measuredArms = [
+    { fit: fitImages, adapter },
+    ...comparisons.flatMap((pair) => [pair.baseline, pair.candidate]),
+  ];
   const evaluation = object(raw.evaluation);
   const full = scoredCohort(evaluation.full_holdout);
   const excludingPilot = scoredCohort(evaluation.excluding_pilot);
@@ -336,7 +478,9 @@ function selectionReport(input: unknown) {
     method: raw.method,
     sourceRevision: string(raw.source_revision),
     checkpoint: string(raw.checkpoint_sha256),
-    adapter: string(raw.adapter_sha256),
+    adapter,
+    comparisons,
+    submission: submissionReceipt(raw.submission, measuredArms),
     fingerprint: string(raw.holdout_ids_sha256),
     fitImages,
     holdoutImages,
@@ -350,17 +494,7 @@ function selectionReport(input: unknown) {
     },
     frozen,
     fitted,
-    dimensions: dimensions.flatMap((dimension) => {
-      const row = object(byDimension[dimension]);
-      const macro = score(row.macro_f1);
-      const weighted = score(row.weighted_f1);
-      const support = count(row.support);
-      return macro !== undefined &&
-        weighted !== undefined &&
-        support !== undefined
-        ? [{ dimension, support, macro, weighted }]
-        : [];
-    }),
+    dimensions: scoresByDimension(object(raw.fitted).by_dimension),
     evaluation:
       full && excludingPilot
         ? {
