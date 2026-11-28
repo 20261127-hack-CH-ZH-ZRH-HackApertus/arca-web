@@ -1,0 +1,39 @@
+services:
+  arca-web:
+    image: arca-web:${WEB_IMAGE_TAG:-dev}
+    build:
+      context: .
+    environment:
+      HOSTNAME: 0.0.0.0
+      PORT: ${PORT:-3000}
+      NEXT_INTERNAL_PORT: ${NEXT_INTERNAL_PORT:-3001}
+      ARCA_API_URL: ${ARCA_API_URL:-http://arca-back:8080}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3000}
+      ARCA_CSP_REPORT_ONLY: ${ARCA_CSP_REPORT_ONLY:-false}
+      ARCA_DEMO_VIDEO_URL: ${ARCA_DEMO_VIDEO_URL:-}
+      ARCA_DEMO_CAPTIONS_EN_URL: ${ARCA_DEMO_CAPTIONS_EN_URL:-}
+      ARCA_DEMO_CAPTIONS_ES_URL: ${ARCA_DEMO_CAPTIONS_ES_URL:-}
+    ports:
+      - "127.0.0.1:${WEB_HOST_PORT:-3000}:${PORT:-3000}"
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:'+process.env.PORT+'/manifest.webmanifest',{signal:AbortSignal.timeout(3000)}).then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 768M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
