@@ -75,19 +75,20 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
       },
       {
         nav: "Apertus results",
-        title: "Did mirrored photos help Apertus?",
-        body: "We fitted Apertus v1.5 8B on 384 original photos, then repeated training with 17 mirrored views added. Both runs scored the same 160 images from 152 held-out products.",
+        title: "Which training method worked best?",
+        body: "We fitted the answer weights of Apertus v1.5 8B on 384 original photos. We compared the frozen model, Adam and ridge on the same 160 images from 152 held-out products.",
         panelTitle: "Mean macro F1 across six fields",
         rows: [
-          { label: "Original · 384 training views", value: "0.361791" },
-          { label: "Augmented · 401 training views", value: "0.360256" },
+          { label: "Frozen checkpoint", value: "0.118006" },
+          { label: "Adam", value: "0.361791" },
+          { label: "Ridge · selected", value: "0.637505" },
         ],
-        note: "The score fell by 0.001535 on this holdout. The original images performed slightly better in this pilot.",
+        note: "On this local holdout, ridge also reached a weighted F1 of 0.794238.",
       },
       {
         nav: "Original vs. augmented",
-        title: "Does mirroring change the baseline?",
-        body: "We added 404 mirrored training views and swapped the left and right perspective labels. Both runs used the same 2,382 untouched images from 1,455 held-out products.",
+        title: "Did mirrored photos help?",
+        body: "With Adam, adding 17 mirrored views to 384 originals lowered mean macro F1 from 0.361791 to 0.360256 on the same 160 test images.",
         panelTitle: "Mean macro F1 · product-type control",
         rows: [
           {
@@ -99,7 +100,7 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
             value: "0.378980",
           },
         ],
-        note: "This control predicts from product type alone. Its small gain cannot establish that the image model improved.",
+        note: "This separate control uses only product type and weighted label counts. Adding 404 mirrors changed its score on 2,382 images from 1,455 held-out products.",
       },
       {
         nav: "The pilot",
@@ -179,26 +180,21 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
       },
       {
         nav: "Resultados de Apertus",
-        title: "¿Mejoró Apertus con fotos en espejo?",
-        body: "Ajustamos Apertus v1.5 8B con 384 fotos originales. Repetimos el entrenamiento añadiendo 17 vistas en espejo. Evaluamos ambas variantes con las mismas 160 imágenes de 152 productos reservados.",
+        title: "¿Qué método dio mejor resultado?",
+        body: "Ajustamos los pesos de las respuestas de Apertus v1.5 8B con 384 fotos originales. Evaluamos el modelo sin ajustar, Adam y ridge con las mismas 160 imágenes de 152 productos reservados.",
         panelTitle: "F1 macro media de los seis campos",
         rows: [
-          {
-            label: "Original · 384 vistas de entrenamiento",
-            value: "0.361791",
-          },
-          {
-            label: "Ampliado · 401 vistas de entrenamiento",
-            value: "0.360256",
-          },
+          { label: "Modelo sin ajustar", value: "0.118006" },
+          { label: "Adam", value: "0.361791" },
+          { label: "Ridge · seleccionado", value: "0.637505" },
         ],
-        note: "La puntuación bajó 0,001535 en este conjunto de evaluación. Las fotos originales dieron un resultado ligeramente mejor en el piloto.",
+        note: "En esta evaluación local, ridge también alcanzó una F1 ponderada de 0,794238.",
       },
       {
         nav: "Original y ampliado",
-        title: "¿Qué cambia al reflejar las fotos?",
-        body: "Añadimos 404 vistas de entrenamiento reflejadas e invertimos las etiquetas de perspectiva izquierda y derecha. Las dos pruebas usaron las mismas 2382 imágenes sin modificar de 1455 productos reservados.",
-        panelTitle: "Media del macro-F1 · control por tipo de producto",
+        title: "¿Ayudaron las fotos en espejo?",
+        body: "Con Adam, añadir 17 vistas en espejo a las 384 originales redujo la F1 macro media de 0,361791 a 0,360256 en las mismas 160 imágenes de prueba.",
+        panelTitle: "F1 macro media · control por tipo de producto",
         rows: [
           {
             label: "Original · 9487 vistas de entrenamiento",
@@ -209,7 +205,7 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
             value: "0.378980",
           },
         ],
-        note: "El control solo usa el tipo de producto. Esta pequeña diferencia no demuestra que el modelo visual haya mejorado.",
+        note: "Este control independiente solo usa el tipo de producto y recuentos ponderados de etiquetas. Añadimos 404 reflejos y evaluamos 2382 imágenes de 1455 productos reservados.",
       },
       {
         nav: "El piloto",
@@ -286,20 +282,21 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
       },
       {
         nav: "Apertus-Ergebnisse",
-        title: "Helfen gespiegelte Fotos Apertus?",
-        body: "Wir trainierten Apertus v1.5 8B mit 384 Originalfotos. Im zweiten Durchlauf kamen 17 gespiegelte Ansichten hinzu. Beide Varianten bewerteten dieselben 160 Bilder von 152 zurückgehaltenen Produkten.",
+        title: "Welche Methode schnitt am besten ab?",
+        body: "Mit 384 Originalfotos passten wir die Antwortgewichte von Apertus v1.5 8B an. Den unveränderten Ausgangsstand, Adam und Ridge verglichen wir auf denselben 160 Bildern von 152 zurückgehaltenen Produkten.",
         panelTitle: "Mittlerer Makro-F1 über sechs Felder",
         rows: [
-          { label: "Original · 384 Trainingsansichten", value: "0.361791" },
-          { label: "Erweitert · 401 Trainingsansichten", value: "0.360256" },
+          { label: "Unverändertes Modell", value: "0.118006" },
+          { label: "Adam", value: "0.361791" },
+          { label: "Ridge · ausgewählt", value: "0.637505" },
         ],
-        note: "Der Wert sank in diesem Test um 0,001535. Die Originalfotos schnitten im Pilotversuch leicht besser ab.",
+        note: "Ridge erzielte im lokalen Test auch einen gewichteten F1-Wert von 0,794238.",
       },
       {
         nav: "Original und erweitert",
-        title: "Was ändern gespiegelte Fotos?",
-        body: "Wir ergänzten 404 gespiegelte Trainingsansichten und tauschten die Perspektivmerkmale links und rechts. Beide Durchläufe nutzten dieselben 2’382 unveränderten Bilder von 1’455 zurückgehaltenen Produkten.",
-        panelTitle: "Mittlerer Makro-F1 · Kontrolle nach Produkttyp",
+        title: "Helfen gespiegelte Fotos?",
+        body: "Bei Adam ergänzten wir 384 Originalansichten um 17 Spiegelungen. Auf denselben 160 Testbildern sank der mittlere Makro-F1 von 0,361791 auf 0,360256.",
+        panelTitle: "Mittlerer Makro-F1 · Produkttyp-Kontrolle",
         rows: [
           {
             label: "Original · 9’487 Trainingsansichten",
@@ -310,7 +307,7 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
             value: "0.378980",
           },
         ],
-        note: "Die Kontrolle verwendet nur den Produkttyp. Der kleine Unterschied belegt keine Verbesserung des Bildmodells.",
+        note: "Diese separate Kontrolle nutzt nur den Produkttyp und gewichtete Labelhäufigkeiten. Für 404 zusätzliche Spiegelungen verglichen wir die Werte auf 2’382 Bildern von 1’455 zurückgehaltenen Produkten.",
       },
       {
         nav: "Der Pilot",
@@ -393,20 +390,21 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
       },
       {
         nav: "Résultats Apertus",
-        title: "Les vues en miroir aident-elles Apertus ?",
-        body: "Nous avons entraîné Apertus v1.5 8B sur 384 photos originales, puis répété l’entraînement avec 17 vues en miroir de plus. Les deux variantes ont été évaluées sur les mêmes 160 images de 152 produits réservés.",
+        title: "Quelle méthode obtient le meilleur score ?",
+        body: "Nous avons ajusté les poids de réponse d’Apertus v1.5 8B sur 384 photos originales. Le modèle gelé, Adam et ridge ont été évalués sur les mêmes 160 images de 152 produits réservés.",
         panelTitle: "Moyenne des macro-F1 des six champs",
         rows: [
-          { label: "Original · 384 vues d’entraînement", value: "0.361791" },
-          { label: "Augmenté · 401 vues d’entraînement", value: "0.360256" },
+          { label: "Modèle gelé", value: "0.118006" },
+          { label: "Adam", value: "0.361791" },
+          { label: "Ridge · retenu", value: "0.637505" },
         ],
-        note: "Le score baisse de 0,001535 sur ce jeu de test. Les photos originales donnent un résultat légèrement meilleur dans cet essai.",
+        note: "Sur ce jeu de test local, ridge atteint aussi un F1 pondéré de 0,794238.",
       },
       {
         nav: "Original et augmenté",
-        title: "Quel effet ont les vues en miroir ?",
-        body: "Nous avons ajouté 404 vues en miroir à l’entraînement en inversant les étiquettes de perspective gauche et droite. Les deux essais ont utilisé les mêmes 2 382 images intactes de 1 455 produits réservés.",
-        panelTitle: "Moyenne des macro-F1 · contrôle par type de produit",
+        title: "Les vues en miroir ont-elles aidé ?",
+        body: "Avec Adam, ajouter 17 vues en miroir aux 384 originales fait passer le macro-F1 moyen de 0,361791 à 0,360256 sur les mêmes 160 images de test.",
+        panelTitle: "Macro-F1 moyen · contrôle par type de produit",
         rows: [
           {
             label: "Original · 9 487 vues d’entraînement",
@@ -417,7 +415,7 @@ export const deckCopy: Record<DeckLanguage, DeckCopy> = {
             value: "0.378980",
           },
         ],
-        note: "Le contrôle utilise uniquement le type de produit. Ce faible écart ne démontre pas que le modèle visuel a progressé.",
+        note: "Ce contrôle distinct utilise uniquement le type de produit et les fréquences pondérées des étiquettes. Le test des 404 vues en miroir porte sur 2 382 images de 1 455 produits réservés.",
       },
       {
         nav: "Le pilote",
