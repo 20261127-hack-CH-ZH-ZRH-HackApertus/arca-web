@@ -143,7 +143,7 @@ function datasetReport(input: unknown) {
 }
 
 export interface Comparison {
-  kind: "metadata" | "visual";
+  kind: "metadata" | "visual" | "native";
   method?: string;
   device?: string;
   original: number;
@@ -156,6 +156,11 @@ export interface Comparison {
   products?: number;
   scored?: number;
   fingerprint?: string;
+  frozen?: number;
+  originalAdapter?: string;
+  augmentedAdapter?: string;
+  originalFitSeconds?: number;
+  augmentedFitSeconds?: number;
   dimensions: {
     dimension: Dimension;
     original: number;
@@ -198,12 +203,18 @@ function metadataComparison(input: unknown): Comparison | undefined {
   };
 }
 
-function visualComparison(input: unknown): Comparison | undefined {
+function modelComparison(
+  input: unknown,
+  kind: "native" | "visual",
+): Comparison | undefined {
   const probe = object(input);
   if (
-    probe.kind !== "paired_visual_probe" ||
-    probe.stage !== "visual_evidence_only"
+    kind === "visual" &&
+    (probe.kind !== "paired_visual_probe" ||
+      probe.stage !== "visual_evidence_only")
   )
+    return undefined;
+  if (kind === "native" && probe.kind !== "paired_native_holdout")
     return undefined;
   const arms = object(probe.arms);
   const a = object(arms.original);
@@ -215,7 +226,7 @@ function visualComparison(input: unknown): Comparison | undefined {
   const aDim = object(a.by_dimension);
   const bDim = object(b.by_dimension);
   return {
-    kind: "visual",
+    kind,
     method: string(probe.model),
     device: string(probe.device),
     original,
@@ -228,6 +239,11 @@ function visualComparison(input: unknown): Comparison | undefined {
     products: count(split.holdout_products),
     scored: count(a.scored_cells),
     fingerprint: string(split.holdout_ids_sha256),
+    frozen: score(probe.frozen_macro_f1),
+    originalAdapter: string(a.adapter_sha256),
+    augmentedAdapter: string(b.adapter_sha256),
+    originalFitSeconds: number(a.fit_seconds),
+    augmentedFitSeconds: number(b.fit_seconds),
     dimensions: dimensions.flatMap((dimension) => {
       const first = object(aDim[dimension]);
       const second = object(bDim[dimension]);
@@ -255,6 +271,7 @@ function trainingReport(input: unknown) {
   return {
     model,
     revision: string(t.revision),
+    baseRevision: string(t.base_revision),
     device: string(t.device),
     mean: score(t.mean_macro_f1),
     fitImages: count(t.fit_images),
@@ -282,12 +299,14 @@ export function readEvidence(input: unknown) {
   }
   const dataset = datasetReport(envelope.dataset);
   const metadata = metadataComparison(envelope.dataset);
-  const visual = visualComparison(envelope.benchmark);
+  const visual = modelComparison(envelope.benchmark, "visual");
   const training = trainingReport(envelope.training);
+  const native =
+    training && modelComparison(object(envelope.training).comparison, "native");
   return {
     dataset,
     training,
-    studies: [metadata, visual].filter(
+    studies: [native, metadata, visual].filter(
       (study): study is Comparison => study !== undefined,
     ),
   };

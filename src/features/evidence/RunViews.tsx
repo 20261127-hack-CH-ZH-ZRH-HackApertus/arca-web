@@ -30,8 +30,14 @@ export function TrainingView({
           </div>
           {training.revision && (
             <div>
-              <dt>{t.checkpoint}</dt>
+              <dt>{t.adapterDigest}</dt>
               <dd>{training.revision}</dd>
+            </div>
+          )}
+          {training.baseRevision && (
+            <div>
+              <dt>{t.checkpoint}</dt>
+              <dd>{training.baseRevision}</dd>
             </div>
           )}
           {training.device && (
@@ -163,9 +169,19 @@ export function FindingsView({
         return (
           <Panel
             key={study.kind}
-            title={study.kind === "visual" ? t.modelStudy : t.datasetStudy}
+            title={
+              {
+                native: t.nativeStudy,
+                visual: t.modelStudy,
+                metadata: t.datasetStudy,
+              }[study.kind]
+            }
             description={
-              study.kind === "visual" ? t.helperNote : t.metadataNote
+              {
+                native: t.nativeNote,
+                visual: t.helperNote,
+                metadata: t.metadataNote,
+              }[study.kind]
             }
           >
             <Metrics

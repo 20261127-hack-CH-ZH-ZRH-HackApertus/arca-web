@@ -103,7 +103,14 @@ export default function Evidence({ section, locale, revision }: Props) {
             ))}
           {section === "training" &&
             (reports.training ? (
-              <TrainingView training={reports.training} locale={locale} />
+              <>
+                {reports.studies
+                  .filter((study) => study.kind === "native")
+                  .map((study) => (
+                    <StudyView key={study.kind} study={study} locale={locale} />
+                  ))}
+                <TrainingView training={reports.training} locale={locale} />
+              </>
             ) : (
               <p data-testid="training-unavailable" className={styles.subtle}>
                 {t.emptyTraining}

@@ -108,6 +108,7 @@ test("native training reads the public training_holdout projection without a kin
   deepEqual(result.training, {
     model: native.model,
     revision: native.revision,
+    baseRevision: undefined,
     device: native.device,
     fitImages: 10,
     holdoutImages: 4,
@@ -127,6 +128,66 @@ test("native training reads the public training_holdout projection without a kin
       benchmark: null,
       training: { ...native, evaluation_seconds: 0 },
     }).training?.evaluationSeconds,
+    0,
+  );
+});
+
+test("paired native adapters keep the frozen baseline, fit metadata and negative delta", () => {
+  const arm = {
+    macro_f1: 0.5,
+    weighted_f1: 0.6,
+    fit_images: 10,
+    fit_seconds: 2,
+    scored_cells: 4,
+    adapter_sha256: "a".repeat(64),
+    by_dimension: { perspective: { support: 4, macro_f1: 0.5 } },
+  };
+  const comparison = {
+    kind: "paired_native_holdout",
+    model: "swiss-ai/Apertus-v1.5-8B",
+    device: "cuda",
+    frozen_macro_f1: 0.1,
+    split: {
+      holdout_images: 4,
+      holdout_products: 3,
+      holdout_ids_sha256: "e".repeat(64),
+    },
+    arms: {
+      original: arm,
+      augmented: {
+        ...arm,
+        fit_images: 12,
+        fit_seconds: 3,
+        macro_f1: 0.45,
+        adapter_sha256: "b".repeat(64),
+      },
+    },
+  };
+  const { studies, training } = readEvidence({
+    dataset: null,
+    benchmark: null,
+    training: {
+      model: comparison.model,
+      scope: "training_holdout",
+      revision: arm.adapter_sha256,
+      base_revision: "f".repeat(40),
+      comparison,
+    },
+  });
+  const study = studies[0];
+  equal(study.kind, "native");
+  equal(study.augmented < study.original, true);
+  equal(study.frozen, 0.1);
+  equal(study.dimensions[0].support, 4);
+  equal(study.originalFit, 10);
+  equal(study.augmentedFit, 12);
+  equal(study.augmentedFitSeconds, 3);
+  equal(study.originalAdapter, training?.revision);
+  equal(study.augmentedAdapter, "b".repeat(64));
+  equal(training?.baseRevision, "f".repeat(40));
+  equal(
+    readEvidence({ dataset: null, benchmark: comparison, training: null })
+      .studies.length,
     0,
   );
 });

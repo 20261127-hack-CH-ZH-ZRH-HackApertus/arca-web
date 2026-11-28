@@ -102,6 +102,11 @@ const en = {
   individuals: "People",
   text_classification: "Text type",
   text_language: "Text language",
+  nativeStudy: "Apertus adapter comparison",
+  nativeNote:
+    "Both adapters were evaluated on the same local holdout. The frozen checkpoint supplies the baseline.",
+  frozenF1: "Frozen checkpoint macro F1",
+  adapterDigest: "Adapter fingerprint",
   metadataNote:
     "This comparison evaluates a product-type baseline on products held out from training.",
   validateTime: "Evaluation time",
@@ -223,6 +228,11 @@ const es = {
   individuals: "Personas",
   text_classification: "Tipo de texto",
   text_language: "Idioma del texto",
+  nativeStudy: "Comparación de adaptadores de Apertus",
+  nativeNote:
+    "Ambos adaptadores se evaluaron con los mismos datos locales reservados. El punto de control con pesos congelados sirve de referencia.",
+  frozenF1: "F1 macro del punto de control congelado",
+  adapterDigest: "Huella del adaptador",
   metadataNote:
     "Esta comparación evalúa un modelo de referencia basado en el tipo de producto con productos reservados para la evaluación.",
   validateTime: "Tiempo de evaluación",
@@ -345,6 +355,11 @@ const de = {
   individuals: "Personen",
   text_classification: "Textart",
   text_language: "Textsprache",
+  nativeStudy: "Vergleich der Apertus-Adapter",
+  nativeNote:
+    "Beide Adapter wurden mit demselben lokalen Evaluationsdatensatz bewertet. Als Referenz dient der Checkpoint mit eingefrorenen Gewichten.",
+  frozenF1: "Makro-F1 des eingefrorenen Checkpoints",
+  adapterDigest: "Prüfsumme des Adapters",
   metadataNote:
     "Dieser Vergleich bewertet ein Referenzmodell nach Produkttyp anhand von Produkten, die für die Auswertung zurückgehalten wurden.",
   validateTime: "Auswertungsdauer",
@@ -469,6 +484,11 @@ const fr = {
   individuals: "Personnes",
   text_classification: "Type de texte",
   text_language: "Langue du texte",
+  nativeStudy: "Comparaison des adaptateurs Apertus",
+  nativeNote:
+    "Les deux adaptateurs ont été évalués sur le même jeu local réservé. Le point de contrôle aux poids gelés sert de référence.",
+  frozenF1: "Macro-F1 du point de contrôle gelé",
+  adapterDigest: "Empreinte de l’adaptateur",
   metadataNote:
     "Cette comparaison évalue un modèle de référence fondé sur le type de produit, sur des produits réservés à l’évaluation.",
   validateTime: "Durée de l’évaluation",

@@ -7,31 +7,52 @@ type Props = { study: Comparison; locale: Locale };
 
 export default function StudyView({ study, locale }: Props) {
   const t = copy[locale];
-  const baseline = study.kind === "metadata";
-  const title = baseline ? t.datasetStudy : t.modelStudy;
+  const panel = {
+    metadata: { title: t.datasetStudy, description: t.metadataNote },
+    visual: { title: t.modelStudy, description: t.helperNote },
+    native: { title: t.nativeStudy, description: t.nativeNote },
+  }[study.kind];
   const method =
     study.method === "product_type_weighted_mode"
       ? t.productTypePrior
       : study.method;
   const score = new Intl.NumberFormat(locale, {
     minimumFractionDigits: 3,
-    maximumFractionDigits: 5,
+    maximumFractionDigits: 6,
   });
   const delta = new Intl.NumberFormat(locale, {
     signDisplay: "exceptZero",
-    maximumFractionDigits: 5,
+    maximumFractionDigits: 6,
   });
   const count = new Intl.NumberFormat(locale);
+  const seconds = new Intl.NumberFormat(locale, {
+    style: "unit",
+    unit: "second",
+    maximumFractionDigits: 2,
+  });
   const cohort = [
     { label: t.holdoutImages, value: study.holdout },
     { label: t.holdoutProducts, value: study.products },
     { label: t.scoredCells, value: study.scored },
+    {
+      label: t.frozenF1,
+      value:
+        study.frozen === undefined ? undefined : score.format(study.frozen),
+    },
   ].filter((item) => item.value !== undefined);
   const showSupport = study.dimensions.some((row) => row.support !== undefined);
   const details = [
     { label: t.method, value: method },
     { label: t.device, value: study.device },
     { label: t.holdoutHash, value: study.fingerprint },
+    {
+      label: `${t.adapterDigest} · ${t.original}`,
+      value: study.originalAdapter,
+    },
+    {
+      label: `${t.adapterDigest} · ${t.augmented}`,
+      value: study.augmentedAdapter,
+    },
   ].filter((item) => item.value !== undefined);
   const summary = [
     {
@@ -47,7 +68,7 @@ export default function StudyView({ study, locale }: Props) {
   ].filter((row) => row.original !== undefined || row.augmented !== undefined);
 
   return (
-    <Panel title={title} description={baseline ? t.metadataNote : t.helperNote}>
+    <Panel {...panel}>
       <div className={styles.stack} data-testid={`benchmark-${study.kind}`}>
         {cohort.length > 0 && <Metrics items={cohort} locale={locale} />}
         <div className={styles.scroll}>
@@ -101,6 +122,30 @@ export default function StudyView({ study, locale }: Props) {
                     study.augmentedFit === undefined
                       ? "—"
                       : delta.format(study.augmentedFit - study.originalFit)}
+                  </td>
+                </tr>
+              )}
+              {(study.originalFitSeconds !== undefined ||
+                study.augmentedFitSeconds !== undefined) && (
+                <tr>
+                  <th scope="row">{t.fitTime}</th>
+                  <td>
+                    {study.originalFitSeconds === undefined
+                      ? "—"
+                      : seconds.format(study.originalFitSeconds)}
+                  </td>
+                  <td>
+                    {study.augmentedFitSeconds === undefined
+                      ? "—"
+                      : seconds.format(study.augmentedFitSeconds)}
+                  </td>
+                  <td>
+                    {study.originalFitSeconds === undefined ||
+                    study.augmentedFitSeconds === undefined
+                      ? "—"
+                      : seconds.format(
+                          study.augmentedFitSeconds - study.originalFitSeconds,
+                        )}
                   </td>
                 </tr>
               )}
