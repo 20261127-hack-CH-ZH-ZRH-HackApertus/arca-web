@@ -1,0 +1,10 @@
+Urbanist, upright variable font (100–900), Google Fonts Latin subset v18.
+Copyright and license: OFL.txt (SIL Open Font License 1.1).
+Original binary: https://fonts.gstatic.com/s/urbanist/v18/L0x-DF02iFML4hGCyMqlbS1miXK2.woff2
+Selection: https://fonts.googleapis.com/css2?family=Urbanist:wght@100..900&display=swap
+Font project and license: https://github.com/google/fonts/tree/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/urbanist
+SHA-256: ce6e0dd89c3ffa4de97bda85f9b08bcb775bea4df456b3dbb7e819c1c879be50
+
+Supplemental Latin Extended subset, same family, release, weight axis and license.
+Original binary: https://fonts.gstatic.com/s/urbanist/v18/L0x-DF02iFML4hGCyMqrbS1miXK2Z7s.woff2
+SHA-256: 2abe1ed29084b56909d14e0e3097ac292b513d4a2761241bb6267505ebf77145
